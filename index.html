@@ -1,0 +1,1956 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Take a Break — Little Games — Dismukes Recruiting</title>
+    <meta name="description" content="OG DD — the Kingdom Game, featured up top, plus DD Life — the story-choice game of Destin's life — and the little break games from Dismukes Recruiting: DD Truck Run, DD Does Every Trade, Spin the Trade Wheel, Guess the Pay, and Memory Match — plus three crew games: Weld the Seam, Per Diem Catch, and Rust Blast. Free to play." />
+    <meta property="og:title" content="Games — Play Free | Dismukes Recruiting" />
+    <meta property="og:description" content="OG DD — the Kingdom Game, plus five little break games. Free to play at Dismukes Recruiting." />
+    <meta property="og:image" content="https://dismukesrecruiting.com/art/poster-king-of-the-dark-holidays.webp" />
+    <meta property="og:url" content="https://dismukesrecruiting.com/games.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Games — Play Free | Dismukes Recruiting" />
+    <meta name="twitter:description" content="OG DD — the Kingdom Game, plus five little break games. Free to play at Dismukes Recruiting." />
+    <meta name="twitter:image" content="https://dismukesrecruiting.com/art/poster-king-of-the-dark-holidays.webp" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf3ec;
+        --panel: #ffffff;
+        --ink: #12160f;
+        --ink-soft: #44534a;
+        --line: #c9d6c8;
+        --accent: #39FF14;
+        --accent-ink: #000000;
+        --accent-soft: #e2f0e4;
+        --stripe-a: #17181a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #090d0a;
+          --panel: #121a13;
+          --ink: #f2f1ec;
+          --ink-soft: #b4c2b0;
+          --line: #2d3d30;
+          --accent: #FF6A00;
+          --accent-ink: #1a1206;
+          --accent-soft: #1e2b16;
+          --stripe-a: #f2f1ec;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.45;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 28px 18px 40px;
+      }
+      .stripe {
+        height: 10px;
+        border-radius: 2px;
+        background: repeating-linear-gradient(
+          -45deg,
+          var(--accent) 0 14px,
+          var(--stripe-a) 14px 28px
+        );
+      }
+      h1 {
+        font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        font-size: clamp(2.3rem, 8.5vw, 3.4rem);
+        line-height: 1.02;
+        margin: 22px 0 10px;
+      }
+      h1 .accent { color: var(--accent); }
+      .sub {
+        font-size: 1.13rem;
+        color: var(--ink-soft);
+        margin: 0 0 6px;
+        max-width: 34em;
+      }
+      .sub strong { color: var(--ink); }
+
+      .ask-intro {
+        font-weight: 700;
+        font-size: 1.22rem;
+        margin: 26px 0 4px;
+      }
+      .ask-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .ask-list li {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .ask-list li:last-child { border-bottom: 0; }
+      .qnum {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: var(--accent);
+        min-width: 1.2em;
+        flex: none;
+      }
+      .qlabel {
+        font-weight: 700;
+        font-size: 1.22rem;
+        line-height: 1.25;
+        display: block;
+      }
+      .opt {
+        font-weight: 500;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+      .ask-detail {
+        display: block;
+        color: var(--ink-soft);
+        font-size: 1rem;
+        margin-top: 2px;
+      }
+      .hint {
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin: 4px 0 0;
+      }
+
+      .send {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 72px;
+        margin-top: 26px;
+        padding: 14px 18px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+        font-size: 1.35rem;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .send:active { transform: translateY(1px); }
+      .send:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 2px;
+      }
+      a { color: var(--accent); }
+      .taplink {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 4px 2px;
+      }
+
+      footer {
+        margin-top: 38px;
+      }
+      .contact {
+        margin-top: 20px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .contact .biz {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 1.5rem;
+        letter-spacing: 0.02em;
+        margin: 0 0 6px;
+      }
+      .contact p { margin: 0; }
+      .contact a {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      .crew-form{text-align:left;max-width:560px;margin:20px auto 0}
+      .crew-form label{display:block;font-weight:700;margin:0 0 4px}
+      .crew-form input,.crew-form textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:#111;margin:0 0 12px}
+      .crew-form textarea{min-height:96px;resize:vertical}
+      .crew-form button.send{font:inherit}
+      .ask-note{font-size:15px;margin:12px 0 0}
+    
+      h2 {
+        font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        font-size: clamp(1.7rem, 6vw, 2.3rem);
+        line-height: 1.05;
+        margin: 34px 0 8px;
+      }
+      h2 .accent { color: var(--accent); }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 16px 0 6px;
+        padding: 0;
+        list-style: none;
+      }
+      .cards li {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      .price-list { list-style: none; margin: 10px 0; padding: 0; }
+      .price-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.08rem;
+      }
+      .price-list li:last-child { border-bottom: 0; }
+      .price-list strong { color: var(--accent); }
+      .steps { list-style: none; margin: 10px 0; padding: 0; counter-reset: step; }
+      .steps li {
+        display: flex; align-items: baseline; gap: 10px;
+        padding: 12px 0; border-bottom: 1px solid var(--line);
+        font-size: 1.1rem;
+      }
+      .steps li:last-child { border-bottom: 0; }
+      .game {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 18px 0;
+      }
+      .game h2 { margin-top: 0; }
+      .big-pick {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: clamp(2rem, 9vw, 3rem);
+        line-height: 1.05;
+        color: var(--accent);
+        min-height: 1.1em;
+        margin: 12px 0 4px;
+      }
+      .game-msg { font-size: 1.1rem; min-height: 1.5em; margin: 8px 0; }
+      .game input[type="number"] {
+        font: inherit; font-size: 1.2rem; padding: 10px 12px;
+        border: 2px solid var(--ink); border-radius: 8px;
+        background: var(--panel); color: var(--ink); width: 130px;
+      }
+      .game .send { margin-top: 14px; }
+      .game .send.small { min-height: 54px; font-size: 1.1rem; width: auto; padding: 10px 22px; display: inline-flex; }
+      .mem-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0;
+      }
+      .mem-card {
+        font: inherit; font-weight: 700; font-size: 0.95rem;
+        min-height: 64px; padding: 8px 4px;
+        border: 2px solid var(--line); border-radius: 10px;
+        background: var(--accent-soft); color: var(--ink);
+        cursor: pointer; word-break: break-word;
+      }
+      .mem-card.face { background: var(--panel); border-color: var(--accent); }
+      .mem-card.done { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); cursor: default; }
+      .truck-stage { position: relative; max-width: 360px; margin: 10px auto 0; }
+      .truck-stage canvas {
+        display: block; width: 100%; height: auto;
+        background: #26262a; border: 2px solid var(--line); border-radius: 10px;
+      }
+      .truck-over {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: rgba(10, 10, 12, 0.8); border-radius: 10px;
+        text-align: center; padding: 16px;
+      }
+      .truck-over[hidden] { display: none; }
+      [hidden] { display: none !important; }
+      .truck-over-title {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase;
+        font-size: 2.4rem; line-height: 1; color: #ffffff; margin: 0 0 6px;
+      }
+      .truck-over .game-msg { color: #ffffff; }
+      .truck-controls { display: flex; gap: 10px; max-width: 360px; margin: 10px auto 0; }
+      .truck-controls .send { margin-top: 0; flex: 1; }
+      .truck-btn { touch-action: none; user-select: none; -webkit-user-select: none; }
+      .dd-fig { display: block; width: 120px; max-width: 40%; height: auto; margin: 4px auto; }
+      .dd-tools { display: grid; gap: 10px; margin: 14px 0; }
+      .dd-tool {
+        font: inherit; font-weight: 700; font-size: 1.15rem;
+        min-height: 60px; padding: 12px 14px;
+        border: 2px solid var(--line); border-radius: 10px;
+        background: var(--panel); color: var(--ink); cursor: pointer;
+      }
+      .dd-tool.right { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .dd-tool.wrong { background: #b3261e; color: #ffffff; border-color: #b3261e; }
+          .dd-stage { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; }
+      .dd-figure-wrap { position: relative; flex: none; width: 120px; }
+      .dd-figure-wrap .dd-fig { margin: 0; width: 120px; max-width: 120px; }
+      .dd-hat { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 62px; height: 19px; border-radius: 60px 60px 0 0; background: #FF6A00; display: none; z-index: 3; }
+      .dd-hat::after { content: ""; position: absolute; bottom: -4px; left: -11px; right: -11px; height: 6px; border-radius: 3px; background: inherit; }
+      .dd-vest { position: absolute; left: 6%; right: 6%; top: 44%; height: 27%; border-radius: 6px; background: var(--accent); opacity: 0; transition: opacity .4s ease; z-index: 2; pointer-events: none; }
+      .dd-gear { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; flex: 1; min-height: 44px; padding-top: 6px; }
+      .gear-chip { background: var(--accent-soft); border: 2px solid var(--accent); color: var(--ink); font-weight: 700; font-size: 0.98rem; padding: 8px 12px; border-radius: 999px; opacity: 0; transform: scale(0.6); transition: opacity .25s ease, transform .25s ease; }
+      .gear-chip.on { opacity: 1; transform: scale(1); }
+      .dd-scene { position: relative; flex: 1; min-width: 0; min-height: 172px; background: var(--bg); border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .dd-bar { height: 16px; background: var(--line); border-radius: 8px; overflow: hidden; margin: 6px 0; }
+      .dd-bar > div { height: 100%; width: 0%; background: var(--accent); transition: width .12s ease; }
+      .dd-bar.time > div { background: #3a7bd5; width: 100%; }
+      .dd-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; z-index: 6; transition: transform .45s ease-out, opacity .45s ease-out; }
+      .dd-drop { position: absolute; width: 9px; height: 13px; background: #3a7bd5; border-radius: 50% 50% 60% 60%; animation: dd-fall 1s linear infinite; z-index: 4; }
+      .dd-workbtn { touch-action: none; -webkit-user-select: none; user-select: none; }
+      @keyframes dd-spin { to { transform: rotate(360deg); } }
+      @keyframes dd-fall { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(92px); opacity: 0; } }
+    </style>
+  <link rel="stylesheet" href="assets/site/art-bg.css">
+    <style>
+      /* The Three Wars banner — Destin's own war art, land / sea / space */
+      .wars-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 14px 0 4px; }
+      .wars-strip figure { margin: 0; }
+      .wars-strip img { display: block; width: 100%; height: 110px; object-fit: cover; border-radius: 10px; border: 2px solid #FF6A00; }
+      .wars-strip figcaption { text-align: center; font-size: 13px; font-weight: bold; letter-spacing: 1px; color: #FF6A00; margin-top: 5px; }
+      @media (max-width: 560px) { .wars-strip img { height: 84px; } }
+    </style>
+    <style>
+      /* Game picker — one big tap tile per game, same pattern as the merch page */
+      .pick-head {
+        font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+        font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;
+        font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.05;
+        margin: 30px 0 4px;
+      }
+      .pick-head .accent { color: var(--accent); }
+      .pick-sub { color: var(--ink-soft); font-size: 1.02rem; margin: 0 0 12px; }
+      .pick-grid { display: grid; gap: 12px; margin: 0 0 6px; }
+      .pick-tile {
+        display: block; background: #0d0d0d; border: 3px solid #39FF14;
+        border-radius: 14px; padding: 12px; text-decoration: none; color: #fff;
+      }
+      .pick-tile:active { border-color: #FF6A00; }
+      .pick-tile img { width: 100%; height: auto; max-height: 220px; object-fit: cover; border-radius: 10px; display: block; background: #000; }
+      .pick-name {
+        display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.01em;
+        font-size: clamp(1.7rem, 6.5vw, 2.3rem); line-height: 1.05; margin: 10px 2px 2px;
+      }
+      .pick-name .accent { color: #39FF14; }
+      .pick-desc { display: block; color: #d8d5cc; font-size: 1.05rem; margin: 0 2px 4px; }
+    </style>
+    <style>
+      /* Crew games — Weld the Seam, Per Diem Catch, Rust Blast */
+      .seam-track { position: relative; height: 64px; margin: 14px 0; background: linear-gradient(#4a4f55, #33373c); border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .seam-zone { position: absolute; top: 0; bottom: 0; background: rgba(57,255,20,0.4); border-left: 2px solid #39FF14; border-right: 2px solid #39FF14; }
+      .seam-gold { position: absolute; top: 0; bottom: 0; background: rgba(255,196,0,0.9); }
+      .seam-line { position: absolute; left: 3%; right: 3%; top: 50%; height: 6px; margin-top: -3px; background: #17181a; border-radius: 3px; }
+      .seam-beads { position: absolute; inset: 0; }
+      .seam-bead { position: absolute; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px; }
+      .seam-torch { position: absolute; top: 3px; width: 6px; height: 42px; margin-left: -3px; background: #FF6A00; border-radius: 3px; box-shadow: 0 0 12px #FF6A00; }
+      .rust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; padding: 10px; background: linear-gradient(#565d63, #3c4147); border: 2px solid var(--line); border-radius: 12px; }
+      .rust-cell { position: relative; min-height: 62px; }
+      .rust-spot { position: absolute; inset: 3px; border-radius: 50%; border: 2px solid #5d3410; background: radial-gradient(circle at 35% 35%, #d08a3e, #8a4b1f 60%, #6e3a14); cursor: pointer; padding: 0; touch-action: manipulation; }
+      .rust-spot.clean { background: radial-gradient(circle at 35% 35%, #eaffea, #a5e8ab 60%, #6fbf77); border-color: #39FF14; cursor: default; }
+    </style>
+<style>
+.dd-hud{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0;font-weight:800}
+.dd-hud span{background:#0b160b;color:#eaffea;border:1px solid #39FF1466;border-radius:99px;padding:6px 11px;font-size:.92rem}
+.dd-hud b{color:#39FF14}.game button{touch-action:manipulation}
+.game button:active:not(:disabled){transform:scale(.94)!important;filter:brightness(1.25)}
+.dd-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.dd-flash{animation:ddflash .35s}@keyframes ddflash{40%{transform:scale(1.06);filter:brightness(1.5)}}
+.pay-history{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.pay-history span{border:2px solid #FF6A00;border-radius:99px;padding:4px 10px;font-weight:800}
+.rust-spot.gold{border-color:#ffc400;box-shadow:0 0 16px #ffc400;background:radial-gradient(circle at 35% 35%,#fff3a6,#ffc400 58%,#9a6a00)}
+.mem-card.done{box-shadow:0 0 12px #39FF1477}
+body:not(.dd-room-active) #ddSrv{display:none}
+@media(max-width:560px){.game .send.small{min-height:52px}.dd-hud span{font-size:.85rem;padding:5px 9px}}
+</style>
+<link rel="canonical" href="https://dismukesrecruiting.com/games.html">
+<link rel="stylesheet" href="assets/site/app-shell.css?v=20261224-songride">
+</head>
+  <body class="art-bg art-bg-auto art-bg-wars">
+<script src="assets/site/back-bar.js?v=20261224-nostrip"></script><script src="assets/site/app-tabs.js?v=20261224-songride"></script>
+<div class="wrap">
+      <div class="stripe" aria-hidden="true"></div>
+
+      <h1>Games — <span class="accent">Play Free</span></h1>
+      <p class="sub">Pick a game below — one tap and you are playing. No sign-up, no cost. When you are ready to work, <strong>applying is free</strong>.</p>
+
+      <a class="pick-tile" href="dd-fort-fight/">
+        <img src="assets/site/alaska-bg.jpg" alt="DD FORT FIGHT — Alaska coast" style="object-position:center;" loading="lazy" decoding="async">
+        <span class="pick-name">🏰 DD <span class="accent">FORT FIGHT</span></span>
+        <span class="pick-desc">Pick from 144 fighters — DD crew, dark holidays, Bible, gods, aliens, sea and trades. Drop from the Hawk Carrier, loot guns and powers, build your fort, and be standing when the storm closes. Real players, free.</span>
+      </a>
+
+      <a class="pick-tile" href="flappy-dd/">
+        <img src="assets/site/outfit-cowboy.webp" alt="FLAPPY DD — Cowboy DD" style="object-position:center top;" loading="lazy" decoding="async">
+        <span class="pick-name">FLAPPY <span class="accent">DD</span></span>
+        <span class="pick-desc">Tap to fly. Play as Destin or Cowboy DD, or make your own avatar.</span>
+      </a>
+
+      <a class="pick-tile" href="your-realm-world/">
+        <img src="assets/site/outfit-street.webp" alt="Your Realm World with DD" style="object-position:center top;" loading="lazy" decoding="async">
+        <span class="pick-name">YOUR REALM WORLD <span class="accent">WITH DD</span></span>
+        <span class="pick-desc">Live server world. Make your avatar, pick a pet, work jobs, get a house and business, travel to Atlantis and space, and text or voice chat with real players.</span>
+      </a>
+
+      <h2 class="pick-head" id="jokes">Take A Break — <span class="accent">DD Jokes</span></h2>
+      <p class="pick-sub">Break time ain't all games. DD's jokes live here in the break room now — one tap, no hunting.</p>
+      <div class="pick-grid">
+        <a class="pick-tile" href="https://dismukesrecruiting.com/#jokes">
+          <img src="dd-truck.webp" alt="DD Jokes — DD and his truck" loading="lazy">
+          <span class="pick-name">DD <span class="accent">Jokes</span></span>
+          <span class="pick-desc">DD's jokes, right by the truck. Tap for a joke.</span>
+        </a>
+      </div>
+
+      <h2 class="pick-head">Story Games — <span class="accent">Play His Life</span></h2>
+      <p class="pick-sub">Two games that walk Destin's real life, chapter by chapter. You make the calls he had to make.</p>
+      <div class="pick-grid">
+        <a class="pick-tile" href="still-standing/">
+          <img src="assets/book-set/destined-to-stand-cover.jpg" alt="Still Standing — the cover of Destin: Destined to Stand" loading="lazy">
+          <span class="pick-name">Still <span class="accent">Standing</span></span>
+          <span class="pick-desc">His life story as a game — Alabama, the road, the wreck, and standing back up. Your choices are remembered.</span>
+        </a>
+        <a class="pick-tile" href="dd-life/">
+          <img src="dd-founder.webp" alt="DD Life — DD" loading="lazy">
+          <span class="pick-name">DD <span class="accent">Life</span></span>
+          <span class="pick-desc">His whole book played as a game — all 67 chapters of Destin: Destined to Stand, cover to cover.</span>
+        </a>
+        <a class="pick-tile" href="walk-like-dd/">
+          <img src="dd-truck.webp" alt="Walk Like DD — DD and his truck" loading="lazy">
+          <span class="pick-name">Walk Like <span class="accent">DD</span></span>
+          <span class="pick-desc">Not a book game — you ARE DD. Walk his whole life: work the blast yard, ride the road, survive the river and the truck, then hang the sign.</span>
+        </a>
+      </div>
+
+      <h2 class="pick-head">World Games — <span class="accent">The Kingdom</span></h2>
+      <p class="pick-sub">One OG DD Kingdom, built from Destin's Kingdom Bible — its own live room, real players in the world with you.</p>
+      <div class="pick-grid">
+        <a class="pick-tile" href="og-dd-world/">
+          <img src="og-dd-world/gameplay.gif" alt="OG DD — The Kingdom in play" loading="lazy">
+          <span class="pick-name">OG DD — <span class="accent">The Kingdom</span></span>
+          <span class="pick-desc">Start at the White House in Oakhaven. Take the crown, drive the yard car, fight the land, sea and space wars, and wake up king. Real players, live chat, saved road.</span>
+        </a>
+      </div>
+
+      <h2 class="pick-head">New Games — <span class="accent">Their Own Live Rooms</span></h2>
+      <p class="pick-sub">New DD games, each one built here. Every game on this page has its own live room — real players, real count, live chat.</p>
+      <div class="pick-grid">
+        <a class="pick-tile" href="hawk-dive/"><img src="watchhawk/hawk-tricolor-cut.png" alt="DD Hawk Dive" loading="lazy"><span class="pick-name">🦅 DD <span class="accent">Hawk Dive</span></span><span class="pick-desc">One thumb: hold to dive, let go to climb. Thread the Watch Hawk through golden doors — Alaska, DD City, storm canyon, Atlantis. Today's course is the same for everybody.</span></a>
+        <a class="pick-tile" href="golden-egg-clicker/"><span class="pick-name">🥚 Golden Egg <span class="accent">Clicker</span></span><span class="pick-desc">Tap the golden egg, hatch the baby hawk, unlock the crew and the doors with DD Coins. No timers, no ads.</span></a>
+        <a class="pick-tile" href="kingdom-blocks/"><span class="pick-name">🏰 Kingdom <span class="accent">Blocks</span></span><span class="pick-desc">Raise the kingdom wall — steel, gold, ankh and hawk blocks fall from the crane. Fill a course solid to clear it.</span></a>
+        <a class="pick-tile" href="merge-the-kingdom/"><span class="pick-name">👑 Merge the <span class="accent">Kingdom</span></span><span class="pick-desc">Swipe the yard — tools merge into crew, crew into pearls, pearls into crowns. Daily course and best saved.</span></a>
+        <a class="pick-tile" href="hawk-nest-sweeper/"><span class="pick-name">🪺 Hawk Nest <span class="accent">Sweeper</span></span><span class="pick-desc">Logic grid in the hawk's nest — safe first tap, flags, clear the nest without waking the storm eggs.</span></a>
+        <a class="pick-tile" href="crew-arena/"><span class="pick-name">🏟️ Crew Arena <span class="accent">5-on-5</span></span><span class="pick-desc">DD Crew against the Rival Crew — six game guns, shields, knockdowns, first to 20. Real players, robots only fill empty spots and say so.</span></a>
+        <a class="pick-tile" href="dd-solitaire/"><span class="pick-name">🃏 DD <span class="accent">Solitaire</span></span><span class="pick-desc">Real cards with Hawks, Ankhs, Tools and Crowns. Tap to move, undo, hint, daily deal. No gambling.</span></a>
+        <a class="pick-tile" href="alaska-mud-run/"><img src="assets/site/alaska-bg.jpg" alt="Alaska Mud Run" loading="lazy"><span class="pick-name">Alaska <span class="accent">Mud Run</span></span><span class="pick-desc">DD's truck, Alaska mud, rocks and stars — hold the gas, jump clean, reach the flag.</span></a>
+        <a class="pick-tile" href="hawk-rescue/"><img src="assets/site/hub/hawk.jpg" alt="Hawk Rescue" loading="lazy"><span class="pick-name">Hawk <span class="accent">Rescue</span></span><span class="pick-desc">DD's hawk catches falling crew tools and dodges the storm clouds.</span></a>
+        <a class="pick-tile" href="crew-call/"><img src="assets/site/outfit-welder.webp?v=20261217-cutout" alt="Crew Call" loading="lazy"><span class="pick-name">Crew <span class="accent">Call</span></span><span class="pick-desc">Jobs are calling — send the right game hand to each job before the clock runs out.</span></a>
+        <a class="pick-tile" href="kingdom-pearls/"><img src="art/war-sea-sm.jpg" alt="Kingdom Pearls" loading="lazy"><span class="pick-name">Kingdom <span class="accent">Pearls</span></span><span class="pick-desc">DD dives the kingdom sea for 8 shining pearls — watch the anglerfish.</span></a>
+        <a class="pick-tile" href="hawk-highway/"><span class="pick-name">🛣️ Hawk <span class="accent">Highway</span></span><span class="pick-desc">DD's endless highway run — dodge, jump, slide, skim danger for near-miss bonuses. Levels climb, runners unlock. One more run?</span></a>
+        <a class="pick-tile" href="stack-the-steel/"><span class="pick-name">🏗️ Stack the <span class="accent">Steel</span></span><span class="pick-desc">One tap drops the swinging beam. Overhang slices off, perfect drops pay combo. How high can the tower stand?</span></a>
+        <a class="pick-tile" href="hawk-egg-trail/"><span class="pick-name">🥚 Hawk Egg <span class="accent">Trail</span></span><span class="pick-desc">Eat the golden eggs, grow the trail, don't bite yourself. Crown eggs pay 50. Levels and trail colors unlock as you climb.</span></a>
+        <a class="pick-tile" href="dd-crew-tycoon/"><span class="pick-name">💰 DD Crew <span class="accent">Tycoon</span></span><span class="pick-desc">Tap to put hands to work, buy hands, tools, trucks and a yard. The crew earns even while you're away. Numbers keep climbing.</span></a>
+        <a class="pick-tile" href="fight-night/"><span class="pick-name">🥊 DD <span class="accent">Fight Night</span></span><span class="pick-desc">Blaster, Painter, Welder, Fitter — best-of-3 rounds in the Break Room. Climb the tournament ladder and take the championship belt.</span></a>
+        <a class="pick-tile" href="dd-craft/"><span class="pick-name">🧱 DD <span class="accent">Craft</span></span><span class="pick-desc">Build your own world block by block — break, place, fly. Your world saves right on your phone.</span></a>
+        <a class="pick-tile" href="dd-puff/"><span class="pick-name">🎈 DD <span class="accent">Puff</span></span><span class="pick-desc">Puff up, float far and grab the stars — two worlds, a sunny day and a dusk sky with bats and moving platforms.</span></a>
+        <a class="pick-tile" href="dd-jump/"><span class="pick-name">🖌️ DD <span class="accent">Jump</span></span><span class="pick-desc">Run and jump the jobsite, then the rooftops at night. Stomp the grumps, bump the blocks, raise the flag.</span></a>
+        <a class="pick-tile" href="dd-zombies/"><span class="pick-name">🧟 DD <span class="accent">Zombies</span></span><span class="pick-desc">Hold the yard against the zombie rounds. Earn points, grab the shotgun at the crate — and watch for the runners.</span></a>
+        <a class="pick-tile" href="dd-guitar/"><span class="pick-name">🎸 DD <span class="accent">Guitar</span></span><span class="pick-desc">Notes ride down the highway — tap the lane as each one crosses the line. The whole song runs about 90 seconds.</span></a>
+        <a class="pick-tile" href="dd-ops/"><span class="pick-name">🎯 DD <span class="accent">Ops</span></span><span class="pick-desc">A first-person mission: one operative, one compound. Clear every hostile and finish the job.</span></a>
+        <a class="pick-tile" href="dd-kart/"><span class="pick-name">🏎️ DD <span class="accent">Kart</span></span><span class="pick-desc">A real 3D kart race around the work yard — three laps, four racers, one winner.</span></a>
+        <a class="pick-tile" href="dd-west/"><span class="pick-name">🤠 DD <span class="accent">West</span></span><span class="pick-desc">Ride the open range with Cowboy DD — lasso the strays, pen the herd, answer the wanted posters.</span></a>
+        <a class="pick-tile" href="dd-bull-ride/"><span class="pick-name">🐂 DD <span class="accent">Bull Ride</span></span><span class="pick-desc">Eight seconds between Cowboy DD and the dirt. Ride Bones, Tornado and Widowmaker.</span></a>
+      </div>
+
+      <h2 class="pick-head">Watch <span class="accent">Hawk</span></h2>
+      <p class="pick-sub">The hawk guards the doors. Play the watch game right here.</p>
+      <div class="pick-grid">
+        <a class="pick-tile" href="watch-hawk-game/">
+          <img src="watchhawk/hawk-tricolor-cut.png" alt="Watch Hawk — the hawk" loading="lazy">
+          <span class="pick-name">Watch Hawk — <span class="accent">Guard the Doors</span></span>
+          <span class="pick-desc">Fly the hawk and guard every door — catch what should not get in.</span>
+        </a>
+      </div>
+
+      <h2 class="pick-head">Little Games — <span class="accent">Play Right Here</span></h2>
+      <p class="pick-sub">Quick break games. Tap one and it starts — most of them play right on this page, under this menu.</p>
+      <div class="pick-grid">
+        <a class="pick-tile" href="little-dd-run/">
+          <img src="assets/site/dog-little-dd.jpg" alt="Little DD and the Dog — Egg Run" loading="lazy">
+          <span class="pick-name">Little DD &amp; the Dog — <span class="accent">Egg Run</span></span>
+          <span class="pick-desc">Little DD rides the dog across the jobsite — jump the cones and catch the golden eggs.</span>
+        </a>
+        <a class="pick-tile" href="little-dd-maze/">
+          <img src="assets/site/dog-little-dd.jpg" alt="Little DD and the Dog — Jobsite Maze" loading="lazy">
+          <span class="pick-name">Little DD &amp; the Dog — <span class="accent">Jobsite Maze</span></span>
+          <span class="pick-desc">Ride the maze on the dog's back — grab the 3 hard hats and get out the gate before the clock dies.</span>
+        </a>
+        <a class="pick-tile" href="blast-it-clean/">
+          <span class="pick-name">Blast <span class="accent">It Clean</span></span>
+          <span class="pick-desc">Drag to blast the rust off a steel panel — how much can you clean in 30 seconds?</span>
+        </a>
+        <a class="pick-tile" href="hawk-eye/">
+          <span class="pick-name">Watch Hawk — <span class="accent">Hawk Eye</span></span>
+          <span class="pick-desc">6 safety hazards are hiding in the job site. Find every one before the clock runs out.</span>
+        </a>
+        <a class="pick-tile" href="tire-stack/">
+          <span class="pick-name">Little DD — <span class="accent">Tire Stack</span></span>
+          <span class="pick-desc">Little DD works the crane — a tire swings over the stack. Time your drop and stack them high.</span>
+        </a>
+        <a class="pick-tile" href="door-watch/">
+          <span class="pick-name">Watch Hawk — <span class="accent">Door Watch</span></span>
+          <span class="pick-desc">Three doors, one hawk. Wave the crew in fast, keep the trouble out, lose nobody.</span>
+        </a>
+        <a class="pick-tile" href="paint-the-wall/">
+          <span class="pick-name">Paint <span class="accent">the Wall</span></span>
+          <span class="pick-desc">Grab the roller and coat the whole steel wall — 90% before the whistle or the job is not done.</span>
+        </a>
+        <a class="pick-tile" href="#game-truck-run">
+          <img src="dd-truck.webp" alt="DD Truck Run — DD's truck" loading="lazy">
+          <span class="pick-name">DD <span class="accent">Truck Run</span></span>
+          <span class="pick-desc">Haul the crew to the job — dodge the cones, grab the gold, don't crash. Plays below.</span>
+        </a>
+        <a class="pick-tile" href="#game-every-trade">
+          <img src="dd-base.webp" alt="DD Does Every Trade — DD" loading="lazy">
+          <span class="pick-name">DD Does <span class="accent">Every Trade</span></span>
+          <span class="pick-desc">Pick DD's tool, suit him up, and work the job before the clock runs out. Plays below.</span>
+        </a>
+        <a class="pick-tile" href="#game-trade-wheel">
+          <span class="pick-name">Spin the <span class="accent">Trade Wheel</span></span>
+          <span class="pick-desc">One tap and the wheel picks a trade for you. Plays below.</span>
+        </a>
+        <a class="pick-tile" href="#game-guess-pay">
+          <span class="pick-name">Guess the <span class="accent">Pay</span></span>
+          <span class="pick-desc">Guess the secret pay number for a trade — six tries to nail it. Plays below.</span>
+        </a>
+        <a class="pick-tile" href="#game-memory-match">
+          <span class="pick-name">Memory <span class="accent">Match</span></span>
+          <span class="pick-desc">Flip the cards and match all six pairs of trades. Plays below.</span>
+        </a>
+        <a class="pick-tile" href="#game-weld-seam">
+          <span class="pick-name">Weld the <span class="accent">Seam</span></span>
+          <span class="pick-desc">Stop the torch in the green zone to lay a good bead — dead center is a gold bead. Plays below.</span>
+        </a>
+        <a class="pick-tile" href="#game-per-diem-catch">
+          <span class="pick-name">Per Diem <span class="accent">Catch</span></span>
+          <span class="pick-desc">Catch the falling per-diem checks and lunch boxes in the hard hat — dodge the bills and wrenches. Plays below.</span>
+        </a>
+        <a class="pick-tile" href="#game-rust-blast">
+          <span class="pick-name">Rust <span class="accent">Blast</span></span>
+          <span class="pick-desc">Rust spots pop up on the steel plate — tap to blast them clean before they fade. Plays below.</span>
+        </a>
+      </div>
+
+      <section class="game" id="game-truck-run" aria-label="DD Truck Run">
+        <h2>DD <span class="accent">Truck Run</span></h2>
+        <p class="sub">DD is hauling a crew to the job — dodge the cones, grab the gold, don't crash.</p>
+        <p class="game-msg">Score: <strong id="truckScore">0</strong> &middot; Best: <strong id="truckBest">0</strong></p>
+        <p class="dd-hud" id="truckHud"></p>
+        <div class="truck-stage">
+          <canvas id="truckCanvas" width="360" height="480"></canvas>
+          <div class="truck-over" id="truckOver" hidden>
+            <p class="truck-over-title">Game Over</p>
+            <p class="game-msg" id="truckFinal">Score: 0</p>
+            <button class="send small" type="button" id="truckRestart">Restart</button>
+          </div>
+        </div>
+        <div class="truck-controls">
+          <button class="send truck-btn" type="button" id="truckLeft" aria-label="Move left">&#8592; Left</button>
+          <button class="send truck-btn" type="button" id="truckRight" aria-label="Move right">Right &#8594;</button>
+        </div>
+        <div class="dd-controls"><button class="send" type="button" id="truckStart">Start the run</button><button class="send small" type="button" id="truckPause">⏸ Pause</button></div>
+        <p class="game-msg" id="truckMsg" aria-live="polite">Tap Start, then steer with the Left and Right buttons — or the arrow keys on a keyboard.</p>
+      </section>
+
+      <div class="wars-strip" aria-label="The Three Wars — Destin's art">
+        <figure><img src="art/war-land-sm.jpg" alt="The Land War — DD's kingdom art" loading="lazy"><figcaption>LAND</figcaption></figure>
+        <figure><img src="art/war-sea-sm.jpg" alt="The Sea War — DD riding Mike the whale" loading="lazy"><figcaption>SEA</figcaption></figure>
+        <figure><img src="art/war-space-sm.jpg" alt="The Space War — the war above" loading="lazy"><figcaption>SPACE</figcaption></figure>
+      </div>
+
+      <section class="game" id="game-every-trade" aria-label="DD Does Every Trade">
+        <h2>DD Does <span class="accent">Every Trade</span></h2>
+        <p class="sub">DD jumps in on every job — pick his tool, suit him up, then work the job before the clock runs out. 10 rounds. Right tool = 1 point, job done = 2 more.</p>
+        <img class="dd-fig" src="dd-base.webp" alt="DD" onerror="this.style.display='none'" / loading="lazy" decoding="async">
+        <p class="big-pick" id="ddTrade" aria-live="polite"></p>
+        <p class="sub" id="ddJobLine"></p>
+        <div class="dd-tools" id="ddTools"></div>
+        <div id="ddSuit" hidden>
+          <p class="game-msg"><strong>Suit Up!</strong> DD is putting on his gear for the job.</p>
+          <div class="dd-stage">
+            <div class="dd-figure-wrap">
+              <div class="dd-hat" id="ddHat"></div>
+              <img class="dd-fig" src="dd-base.webp" alt="DD suiting up" onerror="this.style.display='none'" / loading="lazy" decoding="async">
+              <div class="dd-vest" id="ddVest"></div>
+            </div>
+            <div class="dd-gear" id="ddGear"></div>
+          </div>
+          <button class="send" type="button" id="ddGo" hidden>Start the job</button>
+        </div>
+        <div id="ddWork" hidden>
+          <div class="dd-stage">
+            <div class="dd-figure-wrap">
+              <img class="dd-fig" src="dd-base.webp" alt="DD at work" onerror="this.style.display='none'" / loading="lazy" decoding="async">
+            </div>
+            <div class="dd-scene" id="ddScene" aria-hidden="true"></div>
+          </div>
+          <p class="game-msg">Job done: <strong id="ddProgTxt">0%</strong> &middot; Time left: <strong id="ddTimeTxt">20</strong>s</p>
+          <div class="dd-bar"><div id="ddProgFill"></div></div>
+          <div class="dd-bar time"><div id="ddTimeFill"></div></div>
+          <button class="send dd-workbtn" type="button" id="ddWorkBtn">Work it</button>
+          <p class="game-msg" id="ddWorkMsg" aria-live="polite"></p>
+          <button class="send" type="button" id="ddNext" hidden>Next round</button>
+        </div>
+        <p class="game-msg" id="ddMsg" aria-live="polite">Press Start to play.</p>
+        <p class="game-msg">Round: <strong id="ddRound">-</strong> &middot; Score: <strong id="ddScore">0</strong></p>
+        <p class="dd-hud" id="ddHud"></p>
+        <div class="dd-controls"><button class="send small" type="button" id="ddPause">⏸ Pause job</button><button class="send small" type="button" id="ddRestart">↻ Restart</button></div>
+        <button class="send" type="button" id="ddStart">Start</button>
+        <div id="ddEnd" hidden>
+          <p class="game-msg" id="ddFinal"></p>
+          <p class="game-msg">DD places real workers in all these trades — <a href="https://dismukesrecruiting.com/apply.html">apply free</a>.</p>
+          <button class="send small" type="button" id="ddAgain">Play again</button>
+        </div>
+      </section>
+
+      <section class="game" id="game-trade-wheel" aria-label="Spin the Trade Wheel">
+        <h2>Spin the <span class="accent">Trade Wheel</span></h2>
+        <p class="sub">Five spins a round. Collect different trades, chase the ⭐ bonus trade, and build your crew. Game points only.</p>
+        <p class="big-pick" id="wheelPick" aria-live="polite">?</p>
+        <p class="game-msg" id="wheelMsg"></p>
+        <p class="dd-hud" id="wheelHud"></p>
+        <div class="dd-controls"><button class="send" type="button" id="wheelBtn">Spin the wheel</button><button class="send small" type="button" id="wheelRestart">↻ New round</button></div>
+      </section>
+
+      <section class="game" id="game-guess-pay" aria-label="Guess the Pay">
+        <h2>Guess the <span class="accent">Pay</span></h2>
+        <p class="sub">We picked a trade and a secret <strong>game number</strong> — not a real pay offer. Win to level up and widen the range. You get 6 tries.</p>
+        <p class="big-pick" id="payTrade" aria-live="polite"></p>
+        <p class="game-msg" id="payMsg" aria-live="polite">Press New game to start.</p>
+        <label for="payGuess"><strong>Your guess ($ per hour)</strong></label><br />
+        <input type="number" id="payGuess" min="18" max="35" inputmode="numeric" />
+        <button class="send small" type="button" id="payBtn">Guess</button>
+        <button class="send small" type="button" id="payNew">New game</button>
+        <p class="game-msg" id="payTries"></p>
+        <p class="dd-hud" id="payHud"></p><div class="pay-history" id="payHistory"></div>
+        <button class="send small" type="button" id="payRestart">↻ Restart run</button>
+      </section>
+
+      <section class="game" id="game-memory-match" aria-label="Memory Match">
+        <h2>Memory <span class="accent">Match</span></h2>
+        <p class="sub">Flip two cards and match the trades. Faster matches and streaks earn more points — then level up to a bigger board.</p>
+        <div class="mem-grid" id="memGrid"></div>
+        <p class="game-msg" id="memMsg" aria-live="polite"></p>
+        <p class="game-msg">Moves: <strong id="memMoves">0</strong></p>
+        <p class="dd-hud" id="memHud"></p>
+        <div class="dd-controls"><button class="send small" type="button" id="memNew">↻ Shuffle &amp; restart</button><button class="send small" type="button" id="memPause">⏸ Pause</button><button class="send small" type="button" id="memNext" hidden>▶ Next level</button></div>
+      </section>
+
+      <section class="game" id="game-weld-seam" aria-label="Weld the Seam">
+        <h2>Weld the <span class="accent">Seam</span></h2>
+        <p class="sub">The torch sweeps back and forth over the seam. Tap STOP to lay your bead in the green zone — dead center is a GOLD BEAD. 5 seams a round.</p>
+        <div class="seam-track" id="weldTrack">
+          <div class="seam-zone" id="weldZone"></div>
+          <div class="seam-gold" id="weldGold"></div>
+          <div class="seam-line"></div>
+          <div class="seam-beads" id="weldBeads"></div>
+          <div class="seam-torch" id="weldTorch" style="left:0%"></div>
+        </div>
+        <p class="game-msg">Seam: <strong id="weldSeam">-</strong> &middot; Good beads: <strong id="weldScore">0</strong></p>
+        <p class="game-msg" id="weldMsg" aria-live="polite">Tap Start, then STOP the torch in the green.</p>
+        <p class="dd-hud" id="weldHud"></p>
+        <div class="dd-controls"><button class="send" type="button" id="weldBtn">Start welding</button><button class="send small" type="button" id="weldPause">⏸ Pause</button><button class="send small" type="button" id="weldRestart">↻ Restart</button></div>
+      </section>
+
+      <section class="game" id="game-per-diem-catch" aria-label="Per Diem Catch">
+        <h2>Per Diem <span class="accent">Catch</span></h2>
+        <p class="sub">Catch the falling per-diem checks and lunch boxes in DD's hard hat. Bills and wrenches cost a life — let those drop. 3 lives.</p>
+        <p class="game-msg">Score: <strong id="catchScore">0</strong> &middot; Lives: <strong id="catchLives">3</strong></p>
+        <p class="dd-hud" id="catchHud"></p>
+        <div class="truck-stage">
+          <canvas id="catchCanvas" width="360" height="480"></canvas>
+          <div class="truck-over" id="catchOver" hidden>
+            <p class="truck-over-title">Shift Over</p>
+            <p class="game-msg" id="catchFinal">Score: 0</p>
+            <button class="send small" type="button" id="catchRestart">Restart</button>
+          </div>
+        </div>
+        <div class="truck-controls">
+          <button class="send truck-btn" type="button" id="catchLeft" aria-label="Move left">&#8592; Left</button>
+          <button class="send truck-btn" type="button" id="catchRight" aria-label="Move right">Right &#8594;</button>
+        </div>
+        <div class="dd-controls"><button class="send" type="button" id="catchStart">Start catching</button><button class="send small" type="button" id="catchPause">⏸ Pause</button></div>
+        <p class="game-msg" id="catchMsg" aria-live="polite">Tap Start, then hold Left / Right — or drag on the hat — to move.</p>
+      </section>
+
+      <section class="game" id="game-rust-blast" aria-label="Rust Blast">
+        <h2>Rust <span class="accent">Blast</span></h2>
+        <p class="sub">Rust spots pop up on the steel plate. Tap each one to blast it clean before it fades. 30 seconds a round.</p>
+        <div class="rust-grid" id="rustGrid"></div>
+        <p class="game-msg">Cleaned: <strong id="rustScore">0</strong> &middot; Missed: <strong id="rustMiss">0</strong> &middot; Time: <strong id="rustTime">30</strong>s</p>
+        <p class="game-msg" id="rustMsg" aria-live="polite">Tap Start, then blast every rust spot you see.</p>
+        <p class="dd-hud" id="rustHud"></p>
+        <div class="dd-controls"><button class="send" type="button" id="rustBtn">Start blasting</button><button class="send small" type="button" id="rustPause">⏸ Pause</button></div>
+      </section>
+
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script>
+      /* Separate live room per inline game: opening, tapping, or starting a
+         section joins only that game's channel (dd-game-<slug>-v1). */
+      window.DDGameRoom=(function(){
+        var ROOMS={'game-truck-run':['truck-run','DD Truck Run'],'game-every-trade':['every-trade','DD Does Every Trade'],'game-trade-wheel':['trade-wheel','Spin the Trade Wheel'],'game-guess-pay':['guess-pay','Guess the Pay'],'game-memory-match':['memory-match','Memory Match'],'game-weld-seam':['weld-seam','Weld the Seam'],'game-per-diem-catch':['per-diem-catch','Per Diem Catch'],'game-rust-blast':['rust-blast','Rust Blast']};
+        var TITLES={};Object.values(ROOMS).forEach(function(v){TITLES[v[0]]=v[1]});
+        var active='',ready='',chain=Promise.resolve(),last={},sentAt=0,timer=null;
+        function flush(force){
+          var x=last[active];if(!x||ready!==active||!window.DDServer)return;
+          var wait=800-(Date.now()-sentAt);
+          if(!force&&wait>0){clearTimeout(timer);timer=setTimeout(function(){flush(true)},wait);return}
+          sentAt=Date.now();window.DDServer.sendState(x.state||{});window.DDServer.sendScore(x.score,x.label);
+        }
+        function activate(slug){
+          if(!TITLES[slug])return chain;
+          document.body.classList.add('dd-room-active');
+          if(active===slug&&(ready===slug||window.DDServer&&window.DDServer.game===slug))return chain;
+          active=slug;ready='';
+          chain=chain.then(function(){return new Promise(function(res){
+            (function wait(){window.DDServer?res():setTimeout(wait,60)})();
+          })}).then(function(){
+            if(active!==slug)return;
+            return window.DDServer.join(slug,TITLES[slug]).then(function(){if(active===slug){ready=slug;flush(true)}});
+          }).catch(function(e){console.warn('DD game room',e)});
+          return chain;
+        }
+        function fromHash(){var x=ROOMS[(location.hash||'').slice(1)];if(x)activate(x[0])}
+        Object.keys(ROOMS).forEach(function(id){
+          var el=document.getElementById(id);
+          if(el)el.addEventListener('pointerdown',function(){activate(ROOMS[id][0])},true);
+          document.querySelectorAll('a[href="#'+id+'"]').forEach(function(a){a.addEventListener('click',function(){activate(ROOMS[id][0])})});
+        });
+        addEventListener('hashchange',fromHash);fromHash();
+        return {activate:activate,active:function(){return active},rooms:ROOMS,
+          report:function(slug,score,label,state,force){last[slug]={score:score,label:label,state:state};if(active===slug)flush(!!force)},
+          best:function(k){return +localStorage.getItem(k)||0},
+          saveBest:function(k,v){v=Math.max(+localStorage.getItem(k)||0,Math.round(v));localStorage.setItem(k,String(v));return v},
+          hud:function(id,items){var e=document.getElementById(id);if(e)e.innerHTML=items.map(function(x){return '<span>'+x+'</span>'}).join('')},
+          flash:function(e){if(!e)return;e.classList.remove('dd-flash');void e.offsetWidth;e.classList.add('dd-flash')}};
+      })();
+      </script>
+      <script type="module" src="assets/dd-game-server.js"></script>
+
+      <script>
+      (function () {
+        "use strict";
+        var canvas = document.getElementById('truckCanvas');
+        if (!canvas || !canvas.getContext) { return; }
+        var ctx = canvas.getContext('2d');
+        var W = 360, H = 480, LANES = [60, 180, 300];
+        var scoreEl = document.getElementById('truckScore'),
+            bestEl = document.getElementById('truckBest'),
+            msgEl = document.getElementById('truckMsg'),
+            overEl = document.getElementById('truckOver'),
+            finalEl = document.getElementById('truckFinal'),
+            startBtn = document.getElementById('truckStart');
+        var truckImg = new Image(), imgOk = false;
+        truckImg.onload = function () { imgOk = true; if (!running) { draw(); } };
+        truckImg.src = 'dd-truck.webp';
+        var running = false, paused=false, raf = null, lastT = 0, stars=0, streak=0, level=1, distPts=0, KEY='dd-game-truck-run-best-v1';
+        var lane = 1, truckX = LANES[1], truckY = H - 110, truckW = 54, truckH = 80;
+        var score = 0, best = DDGameRoom.best(KEY), speed = 3, dist = 0, obTimer = 0, coinTimer = 0;
+        bestEl.textContent=String(best);
+        function hud(force){level=1+Math.floor(score/60);DDGameRoom.hud('truckHud',['🏁 Level <b>'+level+'</b>','⭐ Stars <b>'+stars+'</b>','🔥 Streak <b>'+streak+'</b>','🏆 Best <b>'+best+'</b>']);DDGameRoom.report('truck-run',score,'Score',{level:level,streak:streak,progress:stars+' stars',status:paused?'paused':running?'driving':'ready'},force)}
+        var obstacles = [], coins = [];
+        var CAR_COLORS = ['#3a7bd5', '#c0392b', '#39FF14', '#8e44ad', '#7f8c8d', '#FF6A00'];
+        function reset() {
+          lane = 1; truckX = LANES[1]; score = 0; stars=0; streak=0; level=1; distPts=0; paused=false; speed = 3; dist = 0;
+          obTimer = 500; coinTimer = 1000; obstacles = []; coins = [];
+          scoreEl.textContent = '0';
+        }
+        function start() {
+          DDGameRoom.activate('truck-run');reset();
+          running = true;document.getElementById('truckPause').textContent='⏸ Pause';hud(true);
+          overEl.hidden = true;
+          startBtn.textContent = 'Restart the run';
+          msgEl.textContent = 'Go, DD, go! Dodge the cones and cars, grab the gold stars.';
+          lastT = 0;
+          if (raf) { cancelAnimationFrame(raf); }
+          raf = requestAnimationFrame(loop);
+        }
+        function gameOver() {
+          running = false;paused=false;
+          best=DDGameRoom.saveBest(KEY,score);bestEl.textContent=String(best);hud(true);
+          finalEl.textContent = 'Score: ' + score + ' · Best: ' + best;
+          overEl.hidden = false;
+          msgEl.textContent = 'Crash! Tap Restart to run it again.';
+        }
+        function spawnObstacle() {
+          var l = Math.floor(Math.random() * 3);
+          if (Math.random() < 0.35) {
+            obstacles.push({ kind: 'cone', lane: l, y: -44, w: 38, h: 42, passed: false });
+          } else {
+            obstacles.push({ kind: 'car', lane: l, y: -88, w: 52, h: 82, passed: false, color: CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)] });
+          }
+        }
+        function spawnCoin() { coins.push({ lane: Math.floor(Math.random() * 3), y: -20, r: 13 }); }
+        function move(dir) { if (!running||paused) { return; } lane = Math.max(0, Math.min(2, lane + dir)); }
+        function loop(t) {
+          if (!running||paused) { return; }
+          if (!lastT) { lastT = t; }
+          var dt = Math.min(50, t - lastT); lastT = t;
+          var step = dt / 16.667;
+          speed = Math.min(7.5, speed + dt * 0.00012);
+          dist += speed * step;
+          if(Math.floor(dist/240)>distPts){distPts=Math.floor(dist/240);score+=2;scoreEl.textContent=String(score);hud()}
+          truckX += (LANES[lane] - truckX) * Math.min(1, step * 0.3);
+          obTimer -= dt;
+          if (obTimer <= 0) { spawnObstacle(); obTimer = Math.max(430, 640 + Math.random() * 380 - speed * 24); }
+          coinTimer -= dt;
+          if (coinTimer <= 0) { spawnCoin(); coinTimer = 1100 + Math.random() * 1400; }
+          var dy = speed * step, i, o, c;
+          for (i = obstacles.length - 1; i >= 0; i--) {
+            o = obstacles[i]; o.y += dy;
+            if (!o.passed && o.y > truckY + truckH) { o.passed = true; streak++; score += 2+(streak%5===0?5:0); scoreEl.textContent = String(score); if(streak%5===0)msgEl.textContent='Clean streak x'+streak+'! +5 bonus.'; hud(); }
+            if (o.y > H + 100) { obstacles.splice(i, 1); continue; }
+            if (hit(o)) { draw(); gameOver(); return; }
+          }
+          for (i = coins.length - 1; i >= 0; i--) {
+            c = coins[i]; c.y += dy;
+            if (c.y > H + 30) { coins.splice(i, 1); continue; }
+            if (Math.abs(LANES[c.lane] - truckX) < 46 && Math.abs(c.y - (truckY + truckH / 2)) < 54) {
+              coins.splice(i, 1); stars++; score += 10+Math.min(10,stars); scoreEl.textContent = String(score);
+              msgEl.textContent = 'Gold star! +'+(10+Math.min(10,stars))+' points.';DDGameRoom.flash(canvas);hud(true);
+            }
+          }
+          draw();
+          raf = requestAnimationFrame(loop);
+        }
+        function hit(o) {
+          var px = truckX - truckW / 2 + 6, pw = truckW - 12, py = truckY + 6, ph = truckH - 12;
+          var x = LANES[o.lane] - o.w / 2 + 4, w = o.w - 8, y = o.y + 4, h = o.h - 8;
+          return px < x + w && px + pw > x && py < y + h && py + ph > y;
+        }
+        function roundRect(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+        function drawStar(cx, cy, r) {
+          ctx.beginPath();
+          for (var i = 0; i < 10; i++) {
+            var rad = i % 2 === 0 ? r : r * 0.5;
+            var a = -Math.PI / 2 + i * Math.PI / 5;
+            var px = cx + rad * Math.cos(a), py = cy + rad * Math.sin(a);
+            if (i === 0) { ctx.moveTo(px, py); } else { ctx.lineTo(px, py); }
+          }
+          ctx.closePath();
+          ctx.fillStyle = '#FF6A00'; ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = '#B35400'; ctx.stroke();
+        }
+        function drawObstacle(o) {
+          var cx = LANES[o.lane], top = o.y;
+          if (o.kind === 'cone') {
+            var w = o.w, h = o.h;
+            ctx.fillStyle = '#FF6A00';
+            ctx.beginPath();
+            ctx.moveTo(cx - 6, top); ctx.lineTo(cx + 6, top);
+            ctx.lineTo(cx + w / 2, top + h - 8); ctx.lineTo(cx - w / 2, top + h - 8);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - w / 2 + 7, top + h * 0.45, w - 14, 7);
+            ctx.fillStyle = '#c24e06'; ctx.fillRect(cx - w / 2 - 3, top + h - 8, w + 6, 8);
+          } else {
+            var w2 = o.w, h2 = o.h, x2 = cx - w2 / 2;
+            ctx.fillStyle = o.color;
+            roundRect(x2, top, w2, h2, 9); ctx.fill();
+            ctx.fillStyle = 'rgba(0,0,0,0.35)';
+            roundRect(x2 + 7, top + 12, w2 - 14, 16, 4); ctx.fill();
+            roundRect(x2 + 7, top + h2 - 28, w2 - 14, 14, 4); ctx.fill();
+            ctx.fillStyle = '#17181a';
+            ctx.fillRect(x2 - 3, top + 10, 5, 14); ctx.fillRect(x2 + w2 - 2, top + 10, 5, 14);
+            ctx.fillRect(x2 - 3, top + h2 - 24, 5, 14); ctx.fillRect(x2 + w2 - 2, top + h2 - 24, 5, 14);
+          }
+        }
+        function drawTruck() {
+          var x = truckX - truckW / 2, y = truckY;
+          if (imgOk) { ctx.drawImage(truckImg, x, y, truckW, truckH); return; }
+          ctx.fillStyle = '#FF6A00';
+          roundRect(x, y + 14, truckW, truckH - 14, 7); ctx.fill();
+          ctx.fillStyle = '#ff7a29';
+          roundRect(x + 6, y, truckW - 12, 26, 6); ctx.fill();
+          ctx.fillStyle = '#bfe3f2';
+          roundRect(x + 10, y + 5, truckW - 20, 13, 3); ctx.fill();
+          ctx.fillStyle = '#17181a';
+          var wheels = [[12, 18], [truckW - 12, 18], [12, truckH - 8], [truckW - 12, truckH - 8]];
+          for (var i = 0; i < wheels.length; i++) {
+            ctx.beginPath(); ctx.arc(x + wheels[i][0], y + wheels[i][1], 8, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        function draw() {
+          ctx.fillStyle = '#26262a'; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#1b1b1e'; ctx.fillRect(0, 0, 14, H); ctx.fillRect(W - 14, 0, 14, H);
+          ctx.fillStyle = '#f2f1ec'; ctx.fillRect(12, 0, 3, H); ctx.fillRect(W - 15, 0, 3, H);
+          ctx.fillStyle = '#FF6A00';
+          var off = dist % 54, x, y, i;
+          for (x = 0; x < 2; x++) {
+            var lx = x === 0 ? 120 : 240;
+            for (y = -54 + off; y < H; y += 54) { ctx.fillRect(lx - 3, y, 6, 30); }
+          }
+          for (i = 0; i < coins.length; i++) { drawStar(LANES[coins[i].lane], coins[i].y, coins[i].r); }
+          for (i = 0; i < obstacles.length; i++) { drawObstacle(obstacles[i]); }
+          drawTruck();
+        }
+        function bindBtn(id, dir) {
+          var b = document.getElementById(id), fired = false;
+          b.addEventListener('pointerdown', function (e) { e.preventDefault(); fired = true; move(dir); });
+          b.addEventListener('click', function () { if (!fired) { move(dir); } fired = false; });
+        }
+        bindBtn('truckLeft', -1);
+        bindBtn('truckRight', 1);
+        startBtn.addEventListener('click', start);
+        document.getElementById('truckRestart').addEventListener('click', start);
+        window.addEventListener('keydown', function (e) {
+          if (!running||DDGameRoom.active()!=='truck-run') { return; }
+          var t = e.target;
+          if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) { return; }
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); move(-1); }
+          else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); move(1); }
+        });
+        document.getElementById('truckPause').addEventListener('click',function(){if(!running){msgEl.textContent='Start the run first.';return}paused=!paused;this.textContent=paused?'▶ Keep driving':'⏸ Pause';msgEl.textContent=paused?'Paused — truck stopped safe.':'Go, DD, go!';hud(true);if(!paused){lastT=0;raf=requestAnimationFrame(loop)}});
+        var swipeX=null;canvas.style.touchAction='none';
+        canvas.addEventListener('pointerdown',function(e){swipeX=e.clientX});
+        canvas.addEventListener('pointerup',function(e){if(swipeX!==null&&Math.abs(e.clientX-swipeX)>24)move(e.clientX>swipeX?1:-1);else if(swipeX!==null){var q=canvas.getBoundingClientRect();move(e.clientX<q.left+q.width/2?-1:1)}swipeX=null});
+        reset();draw();hud();
+      })();
+      </script>
+
+      <script>
+      (function () {
+        "use strict";
+        var JOBS = [
+          { trade: "Painter", job: "the crew is coating a big ship hull", tool: "Spray gun", who: "a painter", toolPhrase: "a spray gun", gear: ["Respirator mask", "Spray suit", "Gloves"], color: "#3a7bd5", scene: "painter", burst: "#9fc3e8" },
+          { trade: "Blaster", job: "the crew is stripping old paint off steel", tool: "Blast nozzle", who: "a blaster", toolPhrase: "a blast nozzle", gear: ["Blast hood", "Heavy blast suit", "Air hose"], color: "#FF6A00", scene: "blaster", burst: "#d8b98a" },
+          { trade: "Welder", job: "the crew is joining steel pipe", tool: "Welding torch", who: "a welder", toolPhrase: "a welding torch", gear: ["Welding helmet", "Leather gloves", "Steel-toe boots"], color: "#33383e", scene: "welder", burst: "#ffb347" },
+          { trade: "Plumber", job: "the crew is fixing a leaking water line", tool: "Pipe wrench", who: "a plumber", toolPhrase: "a pipe wrench", gear: ["Cap", "Work gloves", "Knee pads"], color: "#39FF14", scene: "plumber", burst: "#7db8e8" },
+          { trade: "HVAC Tech", job: "the crew is charging an air conditioning system", tool: "Refrigerant gauges", who: "an HVAC tech", toolPhrase: "refrigerant gauges", gear: ["Cap", "Safety glasses", "Gloves"], color: "#3a7bd5", scene: "hvac", burst: "#bfe3f2" },
+          { trade: "Carpenter", job: "the crew is cutting boards for a wall frame", tool: "Circular saw", who: "a carpenter", toolPhrase: "a circular saw", gear: ["Hard hat", "Tool belt", "Safety glasses"], color: "#FF6A00", scene: "carpenter", burst: "#FF6A00" },
+          { trade: "CDL Driver", job: "the crew is hauling a load down the highway", tool: "Truck keys", who: "a CDL driver", toolPhrase: "the truck keys", gear: ["Cap", "Safety vest", "Logbook"], color: "#FF6A00", scene: "cdl", burst: "#FF6A00" },
+          { trade: "Equipment Operator", job: "the crew is digging a trench", tool: "Excavator controls", who: "an equipment operator", toolPhrase: "excavator controls", gear: ["Hard hat", "Safety vest", "Ear protection"], color: "#FF6A00", scene: "operator", burst: "#d8b98a" },
+          { trade: "Pipefitter", job: "the crew is threading pipe at a plant", tool: "Pipe threader", who: "a pipefitter", toolPhrase: "a pipe threader", gear: ["Welding helmet", "Gloves", "Pipe stand"], color: "#33383e", scene: "pipefitter", burst: "#ffb347" },
+          { trade: "Ironworker", job: "the crew is bolting up structural steel", tool: "Spud wrench", who: "an ironworker", toolPhrase: "a spud wrench", gear: ["Hard hat", "Safety harness", "Spud wrench belt"], color: "#c0392b", scene: "ironworker", burst: "#FF6A00" },
+          { trade: "Roofer", job: "the crew is putting shingles on a new roof", tool: "Nail gun", who: "a roofer", toolPhrase: "a nail gun", gear: ["Hard hat", "Safety harness", "Gloves"], color: "#7f8c8d", scene: "roofer", burst: "#e8a37a" },
+          { trade: "Diesel Mechanic", job: "the crew is tracking down an engine fault", tool: "Diagnostic scanner", who: "a diesel mechanic", toolPhrase: "a diagnostic scanner", gear: ["Cap", "Gloves", "Safety glasses"], color: "#5d6d7e", scene: "diesel", burst: "#A8FFB0" },
+          { trade: "General Labor", job: "the crew is hauling gravel across the site", tool: "Wheelbarrow", who: "a general labor hand", toolPhrase: "a wheelbarrow", gear: ["Safety vest", "Hard hat", "Gloves"], color: "#FF6A00", scene: "labor", burst: "#FF6A00" }
+        ];
+        var tradeEl = document.getElementById('ddTrade'),
+            jobEl = document.getElementById('ddJobLine'),
+            toolsEl = document.getElementById('ddTools'),
+            msgEl = document.getElementById('ddMsg'),
+            roundEl = document.getElementById('ddRound'),
+            scoreEl = document.getElementById('ddScore'),
+            startBtn = document.getElementById('ddStart'),
+            endEl = document.getElementById('ddEnd'),
+            finalEl = document.getElementById('ddFinal'),
+            suitEl = document.getElementById('ddSuit'),
+            hatEl = document.getElementById('ddHat'),
+            vestEl = document.getElementById('ddVest'),
+            gearEl = document.getElementById('ddGear'),
+            goBtn = document.getElementById('ddGo'),
+            workEl = document.getElementById('ddWork'),
+            scene = document.getElementById('ddScene'),
+            progTxt = document.getElementById('ddProgTxt'),
+            timeTxt = document.getElementById('ddTimeTxt'),
+            progFill = document.getElementById('ddProgFill'),
+            timeFill = document.getElementById('ddTimeFill'),
+            workBtn = document.getElementById('ddWorkBtn'),
+            workMsg = document.getElementById('ddWorkMsg'),
+            nextBtn = document.getElementById('ddNext');
+        if (!tradeEl || !startBtn || !scene) { return; }
+        var rounds = [], idx = 0, score = 0, lock = false;
+        var phase = "idle", progress = 0, timeLeft = 20;
+        var timerId = null, holdId = null, suitIds = [], sc = null;
+        var downAt = 0, suppressClick = false, holdTicks = 0;
+        var paused=false,streak=0,jobTime=20,KEY='dd-game-every-trade-best-v1',best=DDGameRoom.best(KEY);
+        function hud(force){var rank=idx<3?'Rookie':idx<7?'Journeyman':'Foreman';DDGameRoom.hud('ddHud',['🦺 <b>'+rank+'</b>','🔥 Job streak <b>'+streak+'</b>','🏆 Best <b>'+best+' / 30</b>','⏱️ <b>'+jobTime+'s</b> jobs']);DDGameRoom.report('every-trade',score,'Score',{level:rank,streak:streak,progress:'round '+(rounds.length?idx+1:0)+'/10',status:paused?'paused':phase},force)}
+        function shuffle(a) {
+          for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+          }
+          return a;
+        }
+        function cur() { return rounds[idx]; }
+        function setScore() { scoreEl.textContent = String(score); hud(true); }
+        function clearTimers() {
+          if (timerId) { clearInterval(timerId); timerId = null; }
+          if (holdId) { clearInterval(holdId); holdId = null; }
+          for (var i = 0; i < suitIds.length; i++) { clearTimeout(suitIds[i]); }
+          suitIds = [];
+        }
+        function startGame() {
+          DDGameRoom.activate('every-trade');clearTimers();paused=false;streak=0;jobTime=20;document.getElementById('ddPause').textContent='⏸ Pause job';
+          rounds = shuffle(JOBS.slice()).slice(0, 10);
+          idx = 0; score = 0; lock = false; setScore();
+          endEl.hidden = true;
+          startBtn.style.display = 'none';
+          showRound();
+        }
+        function showRound() {
+          clearTimers();
+          phase = "quiz"; lock = false;
+          var r = cur();
+          suitEl.hidden = true;
+          workEl.hidden = true;
+          toolsEl.style.display = "";
+          tradeEl.textContent = r.trade;
+          jobEl.textContent = "DD is on a job — " + r.job + ". Which tool does DD grab?";
+          msgEl.textContent = "Pick the right tool.";
+          roundEl.textContent = (idx + 1) + " / 10"; jobTime=Math.max(15,20-Math.floor(idx/2)); hud(true);
+          var others = shuffle(JOBS.filter(function (j) { return j.tool !== r.tool; }));
+          var opts = shuffle([r.tool, others[0].tool, others[1].tool]);
+          toolsEl.innerHTML = "";
+          opts.forEach(function (t) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'dd-tool'; b.textContent = t;
+            b.addEventListener('click', function () { answer(b, t, r); });
+            toolsEl.appendChild(b);
+          });
+        }
+        function answer(b, t, r) {
+          if (lock || phase !== "quiz") { return; }
+          lock = true;
+          var btns = toolsEl.getElementsByTagName('button'), i;
+          for (i = 0; i < btns.length; i++) { btns[i].disabled = true; }
+          var right = (t === r.tool);
+          if (right) {
+            score++;
+            b.classList.add('right');
+            msgEl.textContent = "That's right! Now suit DD up.";
+          } else {
+            b.classList.add('wrong');
+            for (i = 0; i < btns.length; i++) {
+              if (btns[i].textContent === r.tool) { btns[i].classList.add('right'); }
+            }
+            msgEl.textContent = "Not that one — " + r.who + " runs " + r.toolPhrase + ". DD grabs the " + r.tool + " — now suit up.";
+          }
+          setScore();
+          setTimeout(function () { showSuit(r); }, right ? 1100 : 1800);
+        }
+        function showSuit(r) {
+          phase = "suit";
+          toolsEl.style.display = "none";
+          suitEl.hidden = false;
+          hatEl.style.background = r.color;
+          hatEl.style.display = "block";
+          vestEl.style.background = r.color;
+          vestEl.style.opacity = "0";
+          gearEl.innerHTML = "";
+          goBtn.hidden = true;
+          msgEl.textContent = "Suit up! Gear going on…";
+          r.gear.forEach(function (g, i) {
+            var chip = document.createElement('span');
+            chip.className = 'gear-chip';
+            chip.textContent = g;
+            gearEl.appendChild(chip);
+            suitIds.push(setTimeout(function () {
+              chip.classList.add('on');
+              if (i === 0) { vestEl.style.opacity = "0.55"; }
+              if (i === r.gear.length - 1) {
+                suitIds.push(setTimeout(function () {
+                  goBtn.hidden = false;
+                  msgEl.textContent = "Suited up and ready. Start the job!";
+                }, 350));
+              }
+            }, 300 + i * 380));
+          });
+        }
+        function startJob() {
+          var r = cur();
+          phase = "work";
+          suitEl.hidden = true;
+          workEl.hidden = false;
+          nextBtn.hidden = true;
+          workBtn.disabled = false;
+          progress = 0; timeLeft = jobTime; holdTicks = 0; paused=false;
+          buildScene(r);
+          updateWork();
+          workMsg.textContent = "Tap WORK IT — or hold it down — to finish the job before time runs out!";
+          if (timerId) { clearInterval(timerId); }
+          timerId = setInterval(function () {
+            if(paused)return;
+            timeLeft = Math.max(0, timeLeft - 0.1);
+            timeTxt.textContent = String(Math.ceil(timeLeft));
+            timeFill.style.width = (timeLeft / jobTime * 100) + "%";
+            if (timeLeft <= 0) { finishJob(false); }
+          }, 100);
+        }
+        function updateWork() {
+          progTxt.textContent = Math.floor(progress) + "%";
+          progFill.style.width = progress + "%";
+          timeTxt.textContent = String(Math.ceil(timeLeft));
+          timeFill.style.width = (timeLeft / jobTime * 100) + "%";
+          updateScene(progress);
+        }
+        function addWork(n, burstIt) {
+          if (phase !== "work"||paused) { return; }
+          progress = Math.min(100, progress + n);
+          if (burstIt) { burst(cur().burst); }
+          updateWork();
+          if (progress >= 100) { finishJob(true); }
+        }
+        function finishJob(won) {
+          if (phase !== "work") { return; }
+          phase = "done";
+          if (timerId) { clearInterval(timerId); timerId = null; }
+          if (holdId) { clearInterval(holdId); holdId = null; }
+          workBtn.disabled = true;
+          var r = cur();
+          if (won) {
+            streak++;score += 2; setScore();DDGameRoom.flash(scene);
+            workMsg.textContent = "Job Done! +2 points. Clean work, DD.";
+            burst(r.burst); burst(r.burst);
+          } else {
+            streak=0;hud(true);
+            timeTxt.textContent = "0";
+            timeFill.style.width = "0%";
+            workMsg.textContent = "Out of time — the crew moves on. The right setup was: " + r.tool + " + " + r.gear.join(", ") + ".";
+          }
+          nextBtn.textContent = (idx >= rounds.length - 1) ? "See final score" : "Next round";
+          nextBtn.hidden = false;
+        }
+        function endGame() {
+          clearTimers();
+          phase = "over";
+          suitEl.hidden = true;
+          workEl.hidden = true;
+          toolsEl.style.display = "";
+          toolsEl.innerHTML = "";
+          tradeEl.textContent = "";
+          jobEl.textContent = "";
+          roundEl.textContent = "10 / 10";
+          best=DDGameRoom.saveBest(KEY,score);hud(true);msgEl.textContent = "All 10 rounds done.";
+          finalEl.textContent = "Final score: " + score + " / 30." + (score >= 27 ? " Perfect run — DD can run every trade!" : score >= 20 ? " Strong work!" : score >= 12 ? " Solid — the crew got it done." : " Good try — run it again!");
+          endEl.hidden = false;
+          startBtn.style.display = "";
+          startBtn.textContent = "Start";
+        }
+        function mk(tag, css, parent) {
+          var el = document.createElement(tag);
+          if (css) { el.style.cssText = css; }
+          if (parent) { parent.appendChild(el); }
+          return el;
+        }
+        function sceneLabel(text) {
+          var l = mk("div", "position:absolute;top:8px;left:10px;font-weight:700;font-size:0.95rem;z-index:3;", scene);
+          l.textContent = text;
+          return l;
+        }
+        function burst(color) {
+          if (!sc || !scene.clientWidth) { return; }
+          var w = scene.clientWidth, h = scene.clientHeight;
+          var cx = (sc.fx || 0.5) * w, cy = (sc.fy || 0.5) * h, i;
+          for (i = 0; i < 6; i++) {
+            var d = document.createElement("span");
+            d.className = "dd-dot";
+            d.style.background = color || "#ffb347";
+            d.style.left = cx + "px";
+            d.style.top = cy + "px";
+            scene.appendChild(d);
+            (function (el) {
+              var dx = Math.random() * 90 - 45, dy = Math.random() * 70 - 45;
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  el.style.transform = "translate(" + dx + "px," + dy + "px) scale(0.3)";
+                  el.style.opacity = "0";
+                });
+              });
+              setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 520);
+            })(d);
+          }
+        }
+        function buildScene(r) {
+          scene.innerHTML = "";
+          sc = { kind: r.scene, fx: 0.5, fy: 0.5 };
+          var i, el;
+          if (r.scene === "welder") {
+            sceneLabel("Weld the seam");
+            var pipe = mk("div", "position:absolute;left:6%;right:6%;top:52%;height:26px;background:#7f8c8d;border-radius:13px;overflow:hidden;", scene);
+            sc.bead = mk("div", "height:100%;width:0%;background:linear-gradient(90deg,#FF6A00,#FF6A00);", pipe);
+            sc.fy = 0.55;
+          } else if (r.scene === "painter") {
+            var wall = mk("div", "position:absolute;left:10px;right:10px;top:12px;bottom:12px;background:#d8dde1;border:2px solid #b9bfc4;border-radius:6px;overflow:hidden;", scene);
+            sc.paint = mk("div", "height:100%;width:0%;background:#3a7bd5;", wall);
+          } else if (r.scene === "blaster") {
+            sceneLabel("Blast the rust off");
+            var plate = mk("div", "position:absolute;left:14px;right:14px;top:34px;bottom:14px;background:#c0c6cc;border-radius:6px;overflow:hidden;", scene);
+            sc.rust = mk("div", "position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(45deg,#8a4b1f 0 14px,#74401a 14px 28px);opacity:1;", plate);
+          } else if (r.scene === "plumber") {
+            mk("div", "position:absolute;top:16px;left:6%;right:6%;height:18px;background:#7f8c8d;border-radius:9px;", scene);
+            mk("div", "position:absolute;left:50%;top:11px;width:16px;height:28px;margin-left:-8px;background:#5d6d7e;border-radius:4px;", scene);
+            sc.drops = [];
+            for (i = 0; i < 3; i++) {
+              el = document.createElement("span");
+              el.className = "dd-drop";
+              el.style.left = "calc(50% - 4px)";
+              el.style.top = "44px";
+              el.style.animationDelay = (i * 0.33) + "s";
+              scene.appendChild(el);
+              sc.drops.push(el);
+            }
+            sc.fixed = mk("div", "position:absolute;bottom:12px;left:0;right:0;text-align:center;font-weight:700;color:#39FF14;display:none;", scene);
+            sc.fixed.textContent = "Leak fixed.";
+            sc.fy = 0.3;
+          } else if (r.scene === "hvac") {
+            sceneLabel("Cool it down");
+            var fan = mk("div", "position:absolute;left:14px;top:36px;width:92px;height:92px;border:3px solid #5d6d7e;border-radius:50%;background:var(--panel);", scene);
+            sc.blades = mk("div", "position:absolute;left:6px;right:6px;top:6px;bottom:6px;border-radius:50%;background:repeating-conic-gradient(#3a7bd5 0deg 28deg, rgba(0,0,0,0) 28deg 60deg);animation:dd-spin 2.2s linear infinite;", fan);
+            mk("div", "position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#5d6d7e;", fan);
+            sc.bars = [];
+            for (i = 0; i < 3; i++) {
+              sc.bars.push(mk("div", "position:absolute;right:12px;height:10px;border-radius:5px;background:#9fc3e8;width:24px;top:" + (52 + i * 32) + "px;", scene));
+            }
+            sc.fx = 0.25; sc.fy = 0.45;
+          } else if (r.scene === "carpenter") {
+            sceneLabel("Nail the board down");
+            mk("div", "position:absolute;left:6%;right:6%;bottom:34px;height:22px;background:#b07d3c;border-radius:4px;", scene);
+            sc.nails = [];
+            for (i = 0; i < 5; i++) {
+              sc.nails.push(mk("div", "position:absolute;width:6px;height:16px;background:#444444;border-radius:2px;bottom:50px;left:" + (14 + i * 17) + "%;opacity:0.3;transform:translateY(-4px);transition:all .15s ease;", scene));
+            }
+            sc.fy = 0.6;
+          } else if (r.scene === "cdl") {
+            el = mk("div", "position:absolute;right:8px;bottom:56px;font-weight:700;font-size:0.85rem;z-index:3;", scene);
+            el.textContent = "JOB SITE";
+            mk("div", "position:absolute;left:0;right:0;bottom:0;height:44px;background:#33353b;", scene);
+            mk("div", "position:absolute;left:0;right:0;bottom:20px;height:4px;background:repeating-linear-gradient(90deg,#f2f1ec 0 22px, rgba(0,0,0,0) 22px 44px);", scene);
+            sc.truck = mk("div", "position:absolute;left:2px;bottom:46px;width:92px;height:56px;z-index:2;", scene);
+            var fb = mk("div", "position:absolute;left:0;top:0;width:92px;height:56px;background:#26262a;border-radius:8px;color:#FF6A00;font-weight:700;display:flex;align-items:center;justify-content:center;", sc.truck);
+            fb.textContent = "DD";
+            var img = document.createElement("img");
+            img.src = "dd-truck.webp";
+            img.alt = "";
+            img.style.cssText = "position:absolute;left:0;top:0;width:92px;height:56px;object-fit:contain;";
+            img.onerror = function () { img.style.display = "none"; };
+            sc.truck.appendChild(img);
+            sc.fx = 0.3; sc.fy = 0.6;
+          } else if (r.scene === "operator") {
+            sceneLabel("Pile up the dirt");
+            mk("div", "position:absolute;left:0;right:0;bottom:0;height:14px;background:#6b4a2a;", scene);
+            sc.pile = mk("div", "position:absolute;bottom:14px;right:10%;width:24px;height:10px;background:#8a5a2b;border-radius:50% 50% 0 0/100% 100% 0 0;transition:all .15s ease;", scene);
+            sc.fx = 0.75; sc.fy = 0.7;
+          } else if (r.scene === "pipefitter") {
+            sceneLabel("Join the pipe");
+            mk("div", "position:absolute;top:56%;height:24px;width:28%;left:2%;background:#7f8c8d;border-radius:12px;", scene);
+            sc.seg2 = mk("div", "position:absolute;top:56%;height:24px;width:28%;left:34%;background:#8b959b;border-radius:12px;", scene);
+            sc.seg3 = mk("div", "position:absolute;top:56%;height:24px;width:28%;left:66%;background:#7f8c8d;border-radius:12px;", scene);
+            sc.fy = 0.6;
+          } else if (r.scene === "ironworker") {
+            sceneLabel("Bolt the beam");
+            mk("div", "position:absolute;top:56px;left:6%;right:6%;height:20px;background:#5d6d7e;border-radius:3px;", scene);
+            sc.bolts = [];
+            for (i = 0; i < 5; i++) {
+              sc.bolts.push(mk("div", "position:absolute;width:13px;height:13px;border-radius:50%;background:#2f353b;border:2px solid #FF6A00;top:59px;left:" + (14 + i * 17) + "%;opacity:0.25;transform:scale(0.7);transition:all .15s ease;", scene));
+            }
+            sc.fy = 0.4;
+          } else if (r.scene === "roofer") {
+            sceneLabel("Shingle the roof");
+            var roof = mk("div", "position:absolute;left:8%;right:8%;bottom:12px;height:112px;background:#9aa0a3;border-radius:6px;transform:rotate(-3deg);overflow:hidden;", scene);
+            sc.rows = [];
+            for (i = 0; i < 3; i++) {
+              sc.rows.push(mk("div", "position:absolute;left:0;right:0;height:34px;bottom:" + (i * 37) + "px;background:repeating-linear-gradient(90deg,#6e3b2a 0 24px,#7d4630 24px 48px);border-top:3px solid #59301f;display:none;", roof));
+            }
+            sc.fy = 0.6;
+          } else if (r.scene === "diesel") {
+            var dash = mk("div", "position:absolute;left:12px;right:12px;top:24px;bottom:24px;background:#26262a;border-radius:10px;", scene);
+            var row = mk("div", "position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:12px;", dash);
+            var caps = ["ENG", "OIL", "ALT", "TEMP"], offs = ["#b3261e", "#FF6A00", "#b3261e", "#FF6A00"];
+            sc.lights = [];
+            for (i = 0; i < 4; i++) {
+              var col = mk("div", "text-align:center;", row);
+              var li = mk("div", "width:30px;height:30px;border-radius:50%;margin:0 auto;background:" + offs[i] + ";", col);
+              li.setAttribute("data-off", offs[i]);
+              var cap = mk("div", "color:#f2f1ec;font-size:10px;font-weight:700;margin-top:4px;", col);
+              cap.textContent = caps[i];
+              sc.lights.push(li);
+            }
+          } else if (r.scene === "labor") {
+            sceneLabel("Stack the boxes");
+            var stack = mk("div", "position:absolute;bottom:12px;left:12%;display:flex;flex-direction:column-reverse;gap:4px;", scene);
+            sc.boxes = [];
+            for (i = 0; i < 5; i++) {
+              sc.boxes.push(mk("div", "width:46px;height:26px;background:#b07d3c;border:2px solid #8a5a2b;border-radius:3px;display:none;", stack));
+            }
+            sc.fx = 0.25; sc.fy = 0.6;
+          }
+        }
+        function setOn(el, on, kind) {
+          if (kind === "nail") {
+            el.style.opacity = on ? "1" : "0.3";
+            el.style.transform = on ? "translateY(2px)" : "translateY(-4px)";
+            el.style.background = on ? "#d7dde2" : "#444444";
+          } else {
+            el.style.opacity = on ? "1" : "0.25";
+            el.style.transform = on ? "scale(1)" : "scale(0.7)";
+          }
+        }
+        function updateScene(p) {
+          if (!sc) { return; }
+          var n, i;
+          switch (sc.kind) {
+            case "welder":
+              sc.bead.style.width = p + "%";
+              sc.fx = 0.06 + 0.88 * (p / 100);
+              break;
+            case "painter":
+              sc.paint.style.width = p + "%";
+              sc.fx = 0.05 + 0.9 * (p / 100);
+              break;
+            case "blaster":
+              sc.rust.style.opacity = String(1 - p / 100);
+              break;
+            case "plumber":
+              n = p >= 100 ? 0 : p >= 75 ? 1 : p >= 45 ? 2 : 3;
+              for (i = 0; i < sc.drops.length; i++) { sc.drops[i].style.display = i < n ? "block" : "none"; }
+              sc.fixed.style.display = p >= 100 ? "block" : "none";
+              break;
+            case "hvac":
+              sc.blades.style.animationDuration = Math.max(0.35, 2.2 - p * 0.019) + "s";
+              for (i = 0; i < sc.bars.length; i++) { sc.bars[i].style.width = (24 + p * 1.0) + "px"; }
+              break;
+            case "carpenter":
+              n = Math.min(5, Math.floor(p / 20));
+              for (i = 0; i < sc.nails.length; i++) { setOn(sc.nails[i], i < n, "nail"); }
+              break;
+            case "cdl":
+              var maxX = Math.max(0, scene.clientWidth - 102);
+              sc.truck.style.transform = "translateX(" + (p / 100 * maxX) + "px)";
+              break;
+            case "operator":
+              sc.pile.style.width = (24 + p * 1.2) + "px";
+              sc.pile.style.height = (10 + p * 0.8) + "px";
+              break;
+            case "pipefitter":
+              sc.seg2.style.left = (34 - p * 0.04) + "%";
+              sc.seg3.style.left = (66 - p * 0.08) + "%";
+              break;
+            case "ironworker":
+              n = Math.min(5, Math.floor(p / 20));
+              for (i = 0; i < sc.bolts.length; i++) { setOn(sc.bolts[i], i < n, "bolt"); }
+              break;
+            case "roofer":
+              n = p >= 85 ? 3 : p >= 55 ? 2 : p >= 25 ? 1 : 0;
+              for (i = 0; i < sc.rows.length; i++) { sc.rows[i].style.display = i < n ? "block" : "none"; }
+              break;
+            case "diesel":
+              n = Math.min(4, Math.floor(p / 25));
+              for (i = 0; i < sc.lights.length; i++) {
+                sc.lights[i].style.background = i < n ? "#39FF14" : sc.lights[i].getAttribute("data-off");
+                sc.lights[i].style.boxShadow = i < n ? "0 0 10px #39FF14" : "none";
+              }
+              break;
+            case "labor":
+              n = Math.min(5, Math.floor(p / 20));
+              for (i = 0; i < sc.boxes.length; i++) { sc.boxes[i].style.display = i < n ? "block" : "none"; }
+              break;
+          }
+        }
+        startBtn.addEventListener('click', startGame);
+        document.getElementById('ddAgain').addEventListener('click', startGame);
+        goBtn.addEventListener('click', startJob);
+        nextBtn.addEventListener('click', function () {
+          idx++;
+          if (idx >= rounds.length) { endGame(); } else { showRound(); }
+        });
+        workBtn.addEventListener('pointerdown', function () {
+          if (phase !== "work") { return; }
+          downAt = Date.now();
+          holdTicks = 0;
+          if (holdId) { clearInterval(holdId); }
+          holdId = setInterval(function () {
+            if (phase !== "work") { clearInterval(holdId); holdId = null; return; }
+            holdTicks++;
+            addWork(2, holdTicks % 6 === 0);
+          }, 130);
+        });
+        function endPointer() {
+          if (holdId) { clearInterval(holdId); holdId = null; }
+          if (downAt && Date.now() - downAt > 380) { suppressClick = true; }
+          downAt = 0;
+        }
+        workBtn.addEventListener('pointerup', endPointer);
+        workBtn.addEventListener('pointerleave', endPointer);
+        workBtn.addEventListener('pointercancel', endPointer);
+        workBtn.addEventListener('click', function () {
+          if (suppressClick) { suppressClick = false; return; }
+          addWork(5, true);
+        });
+        document.getElementById('ddPause').addEventListener('click',function(){if(phase!=='work'){msgEl.textContent='Pause works while a job clock is running.';return}paused=!paused;this.textContent=paused?'▶ Keep working':'⏸ Pause job';workMsg.textContent=paused?'Paused — clock stopped.':'Back to work!';hud(true)});
+        document.getElementById('ddRestart').addEventListener('click',startGame);
+        hud();
+      })();
+      </script>
+
+      <script>
+      (function () {
+        "use strict";
+        var TRADES = ["Painters","Blasters","Welders","Plumbers","HVAC Techs","Carpenters","CDL Drivers","Equipment Operators","Pipefitters","Ironworkers","Roofers","Diesel Mechanics","General Labor"];
+        function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+        /* Spin the Trade Wheel — 5-spin crew-collecting rounds */
+        var wheelBtn=document.getElementById('wheelBtn'),wheelPick=document.getElementById('wheelPick'),wheelMsg=document.getElementById('wheelMsg');
+        var wLevel=1,wSpins=5,wScore=0,wStreak=0,wGot=[],wTarget='',wSpinning=false,wKEY='dd-game-trade-wheel-best-v1',wBest=DDGameRoom.best(wKEY);
+        function wHud(f){DDGameRoom.hud('wheelHud',['🎡 Level <b>'+wLevel+'</b>','🎯 Spins <b>'+wSpins+'</b>','👷 Crew <b>'+wGot.length+' / 5</b>','🔥 Streak <b>'+wStreak+'</b>','💯 <b>'+wScore+'</b>','🏆 Best <b>'+wBest+'</b>','⭐ Bonus <b>'+wTarget+'</b>']);
+          DDGameRoom.report('trade-wheel',wScore,'Points',{level:wLevel,streak:wStreak,progress:wGot.length+' trades',status:wSpins?'spinning':'round done'},f)}
+        function wNew(keep){if(!keep)wLevel=1;wSpins=5;wScore=0;wStreak=0;wGot=[];wSpinning=false;wheelBtn.disabled=false;
+          wTarget=TRADES[Math.floor(Math.random()*TRADES.length)];wheelPick.textContent='?';
+          wheelMsg.textContent='Collect 5 different trades. Land ⭐ '+wTarget+' for +50!';wHud(true)}
+        wheelBtn.addEventListener('click',function(){
+          DDGameRoom.activate('trade-wheel');if(wSpinning)return;
+          if(wSpins<=0){wLevel++;wNew(true);return}
+          wSpinning=true;wheelBtn.disabled=true;wheelBtn.textContent='Spinning…';
+          var finalTrade=TRADES[Math.floor(Math.random()*TRADES.length)],ticks=0;
+          (function tick(){
+            wheelPick.textContent=TRADES[Math.floor(Math.random()*TRADES.length)];ticks++;
+            if(ticks<=14){setTimeout(tick,45+ticks*13);return}
+            wheelPick.textContent=finalTrade;DDGameRoom.flash(wheelPick);wSpins--;wSpinning=false;wheelBtn.disabled=false;
+            var pts;
+            if(wGot.indexOf(finalTrade)<0){wGot.push(finalTrade);wStreak++;pts=20+Math.min(20,wStreak*5)}
+            else{wStreak=0;pts=5}
+            if(finalTrade===wTarget){pts+=50;wTarget='— hit!'}
+            wScore+=pts;
+            if(wSpins===0){
+              if(wGot.length===5)wScore+=50;
+              wBest=DDGameRoom.saveBest(wKEY,wScore);wheelBtn.textContent='▶ Level '+(wLevel+1);
+              wheelMsg.innerHTML='Round done: '+wGot.length+' trades, '+wScore+' points'+(wGot.length===5?' — FULL CREW +50! 🏆':'')+'. Real trades are on the board — <a href="https://dismukesrecruiting.com/apply.html">apply free</a>.';
+            }else{wheelBtn.textContent='Spin again ('+wSpins+' left)';
+              wheelMsg.textContent=finalTrade+'! +'+pts+' points'+(wStreak>1?' — 🔥 '+wStreak+' different in a row!':'.')}
+            wHud(true);
+          })();
+        });
+        document.getElementById('wheelRestart').addEventListener('click',function(){DDGameRoom.activate('trade-wheel');wheelBtn.textContent='Spin the wheel';wNew(false)});
+        wNew(false);
+
+        /* Guess the Pay — levels, streaks, hot/cold, history (game number only) */
+        var secret=0,triesLeft=0,payOver=true,pLevel=1,pScore=0,pStreak=0,pKEY='dd-game-guess-pay-best-v1',pBest=DDGameRoom.best(pKEY);
+        var RANGES=[[18,35],[16,38],[15,42],[14,48]];
+        var payTrade=document.getElementById('payTrade'),payMsg=document.getElementById('payMsg'),payTries=document.getElementById('payTries'),payGuess=document.getElementById('payGuess');
+        function pRange(){return RANGES[Math.min(RANGES.length-1,pLevel-1)]}
+        function pHud(f){DDGameRoom.hud('payHud',['🎯 Level <b>'+pLevel+'</b>','🔥 Wins <b>'+pStreak+'</b>','💯 <b>'+pScore+'</b>','🏆 Best <b>'+pBest+'</b>']);
+          DDGameRoom.report('guess-pay',pScore,'Points',{level:pLevel,streak:pStreak,progress:triesLeft+' tries left',status:payOver?'done':'guessing'},f)}
+        function newPayGame(){
+          var r=pRange();secret=r[0]+Math.floor(Math.random()*(r[1]-r[0]+1));triesLeft=6;payOver=false;
+          payTrade.textContent=TRADES[Math.floor(Math.random()*TRADES.length)];
+          payMsg.textContent='Level '+pLevel+': guess the game number from '+r[0]+' to '+r[1]+'.';
+          payTries.textContent='Tries left: 6';payGuess.value='';payGuess.min=r[0];payGuess.max=r[1];
+          document.getElementById('payHistory').innerHTML='';pHud(true);
+        }
+        document.getElementById('payNew').addEventListener('click',function(){DDGameRoom.activate('guess-pay');newPayGame();payGuess.focus()});
+        document.getElementById('payRestart').addEventListener('click',function(){DDGameRoom.activate('guess-pay');pLevel=1;pScore=0;pStreak=0;newPayGame()});
+        function pGuess(){
+          DDGameRoom.activate('guess-pay');
+          if(payOver){payMsg.textContent='Press New game to play again.';return}
+          var r=pRange(),g=parseInt(payGuess.value,10);
+          if(isNaN(g)||g<r[0]||g>r[1]){payMsg.textContent='Type a number from '+r[0]+' to '+r[1]+'.';return}
+          triesLeft--;payGuess.value='';
+          var chip=document.createElement('span');chip.textContent=g+(g===secret?' ✅':g<secret?' ⬆️':' ⬇️');
+          document.getElementById('payHistory').appendChild(chip);
+          if(g===secret){
+            payOver=true;pStreak++;var pts=100+triesLeft*20+(pStreak-1)*25;pScore+=pts;pBest=DDGameRoom.saveBest(pKEY,pScore);
+            DDGameRoom.flash(payTrade);payMsg.textContent='🎉 You got it — '+secret+'! +'+pts+' points. Level up!';
+            payTries.textContent='You win! Press New game for level '+(pLevel+1)+'.';pLevel++;
+          }else if(triesLeft<=0){
+            payOver=true;pStreak=0;payMsg.textContent='Out of tries — the game number was '+secret+'.';
+            payTries.textContent='Game over. Press New game to try this level again.';
+          }else{
+            var d=Math.abs(g-secret),heat=d<=2?'🔥 Burning hot!':d<=5?'♨️ Warm.':'🧊 Cold.';
+            payMsg.textContent=(g<secret?'Higher. ':'Lower. ')+heat;payTries.textContent='Tries left: '+triesLeft;
+          }
+          pHud(true);
+        }
+        document.getElementById('payBtn').addEventListener('click',pGuess);
+        payGuess.addEventListener('keydown',function(e){if(e.key==='Enter')pGuess()});
+        newPayGame();
+
+        /* Memory Match — peek, timer, streak points, pause, bigger levels */
+        var WORDS=["Painter","Blaster","Welder","Plumber","Roofer","CDL","Electrician","Carpenter"];
+        var memGrid=document.getElementById('memGrid'),memMsg=document.getElementById('memMsg'),memMoves=document.getElementById('memMoves');
+        var first=null,lock=false,moves=0,matched=0,mLevel=1,mScore=0,mStreak=0,mSecs=0,mPaused=false,mStarted=false,mRound=0,mPairs=6,mKEY='dd-game-memory-match-best-v1',mBest=DDGameRoom.best(mKEY);
+        function mHud(f){DDGameRoom.hud('memHud',['🧠 Level <b>'+mLevel+'</b>','🃏 Pairs <b>'+matched+' / '+mPairs+'</b>','⏱️ <b>'+mSecs+'s</b>','🔥 Streak <b>'+mStreak+'</b>','💯 <b>'+mScore+'</b>','🏆 Best <b>'+mBest+'</b>']);
+          DDGameRoom.report('memory-match',mScore,'Points',{level:mLevel,streak:mStreak,progress:matched+'/'+mPairs+' pairs',status:mPaused?'paused':matched===mPairs?'won':'matching'},f)}
+        setInterval(function(){if(mStarted&&!mPaused&&matched<mPairs&&memGrid.children.length){mSecs++;if(mSecs%5===0)mHud();else{var e=document.getElementById('memHud');if(e)mHud()}}},1000);
+        function newMemGame(){
+          mRound++;var round=mRound;mPairs=mLevel===1?6:8;
+          var words=WORDS.slice(0,mPairs),deck=shuffle(words.concat(words));
+          first=null;lock=true;moves=0;matched=0;mScore=0;mStreak=0;mSecs=0;mPaused=false;mStarted=false;
+          memMoves.textContent='0';document.getElementById('memNext').hidden=true;
+          document.getElementById('memPause').textContent='⏸ Pause';
+          memMsg.textContent='👀 Quick peek — remember the trades!';memGrid.innerHTML='';
+          deck.forEach(function(word){
+            var b=document.createElement('button');b.type='button';b.className='mem-card face';b.textContent=word;
+            b.setAttribute('aria-label','Card');b.dataset.word=word;
+            b.addEventListener('click',function(){
+              DDGameRoom.activate('memory-match');
+              if(lock||mPaused||round!==mRound||b.classList.contains('face')||b.classList.contains('done'))return;
+              mStarted=true;b.classList.add('face');b.textContent=word;DDGameRoom.flash(b);
+              if(!first){first=b;return}
+              moves++;memMoves.textContent=String(moves);
+              if(first.dataset.word===word){
+                first.classList.add('done');b.classList.add('done');first=null;matched++;mStreak++;
+                mScore+=100+(mStreak-1)*25;
+                if(matched===mPairs){
+                  var bonus=Math.max(0,300-mSecs*3);mScore+=bonus;mBest=DDGameRoom.saveBest(mKEY,mScore);
+                  memMsg.textContent='🏆 All '+mPairs+' pairs in '+moves+' moves, '+mSecs+'s! Speed bonus +'+bonus+'.';
+                  document.getElementById('memNext').hidden=false;
+                }else memMsg.textContent='✅ Match! '+matched+' of '+mPairs+(mStreak>1?' — 🔥 x'+mStreak:'')+'.';
+              }else{
+                lock=true;mStreak=0;mScore=Math.max(0,mScore-10);var a=first;first=null;
+                memMsg.textContent='Not a match — try again.';
+                setTimeout(function(){if(round!==mRound)return;a.classList.remove('face');a.textContent='?';b.classList.remove('face');b.textContent='?';lock=false},mLevel>=3?550:800);
+              }
+              mHud(true);
+            });
+            memGrid.appendChild(b);
+          });
+          setTimeout(function(){if(round!==mRound)return;
+            Array.prototype.forEach.call(memGrid.children,function(b){b.classList.remove('face');b.textContent='?'});
+            lock=false;memMsg.textContent='Flip a card to start.';mHud(true)},mLevel===1?1100:800);
+          mHud(true);
+        }
+        document.getElementById('memNew').addEventListener('click',function(){DDGameRoom.activate('memory-match');newMemGame()});
+        document.getElementById('memNext').addEventListener('click',function(){DDGameRoom.activate('memory-match');mLevel++;newMemGame()});
+        document.getElementById('memPause').addEventListener('click',function(){mPaused=!mPaused;this.textContent=mPaused?'▶ Keep matching':'⏸ Pause';memMsg.textContent=mPaused?'Paused — clock stopped.':'Back to it!';mHud(true)});
+        newMemGame();
+      })();
+      </script>
+
+      <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Weld the Seam ---------- */
+        var wTrack = document.getElementById('weldTrack');
+        if (wTrack) {
+          var wZone = document.getElementById('weldZone'),
+              wGold = document.getElementById('weldGold'),
+              wTorch = document.getElementById('weldTorch'),
+              wBeads = document.getElementById('weldBeads'),
+              wMsg = document.getElementById('weldMsg'),
+              wScoreEl = document.getElementById('weldScore'),
+              wSeamEl = document.getElementById('weldSeam'),
+              wBtn = document.getElementById('weldBtn');
+          var ZONE_W = 24, GOLD_W = 6, wLevel=1,wPoints=0,wStreak=0,wPaused=false,wKEY='dd-game-weld-seam-best-v1',wBest=DDGameRoom.best(wKEY);
+          function wHud(f){DDGameRoom.hud('weldHud',['🔥 Level <b>'+wLevel+'</b>','✨ Gold <b>'+wGolds+'</b>','🔗 Streak <b>'+wStreak+'</b>','💯 <b>'+wPoints+'</b>','🏆 Best <b>'+wBest+'</b>']);DDGameRoom.report('weld-seam',wPoints,'Points',{level:wLevel,streak:wStreak,progress:wSeam+'/5 seams',status:wPaused?'paused':wState},f)}
+          var wState = 'idle', wPos = 0, wDir = 1, wSpeed = 55,
+              wRaf = null, wLast = 0, wSeam = 0, wScore = 0, wGolds = 0, wZoneC = 50;
+          function wPlaceZone() { ZONE_W=Math.max(13,24-(wLevel-1)*3);GOLD_W=Math.max(3,6-(wLevel-1));
+            wZoneC = 16 + Math.random() * 68;
+            wZone.style.left = (wZoneC - ZONE_W / 2) + '%';
+            wZone.style.width = ZONE_W + '%';
+            wGold.style.left = (wZoneC - GOLD_W / 2) + '%';
+            wGold.style.width = GOLD_W + '%';
+          }
+          function wDrawBead(p, color) {
+            var b = document.createElement('div');
+            b.className = 'seam-bead';
+            b.style.left = (p - 5) + '%';
+            b.style.width = '10%';
+            b.style.background = color;
+            wBeads.appendChild(b);
+          }
+          function wLoop(t) {
+            if (wState !== 'sweep'||wPaused) { return; }
+            if (!wLast) { wLast = t; }
+            var dt = Math.min(50, t - wLast); wLast = t;
+            wPos += wDir * wSpeed * dt / 1000;
+            if (wPos >= 100) { wPos = 100; wDir = -1; }
+            if (wPos <= 0) { wPos = 0; wDir = 1; }
+            wTorch.style.left = wPos + '%';
+            wRaf = requestAnimationFrame(wLoop);
+          }
+          function wNextSeam() {
+            wSeam++;
+            wSeamEl.textContent = wSeam + ' / 5';
+            wPlaceZone();
+            wPos = 0; wDir = 1; wLast = 0;
+            wSpeed = 50 + wSeam * 9 + (wLevel-1)*14 + Math.random() * 12; wHud(true);
+            wState = 'sweep';
+            wBtn.textContent = 'STOP — LAY THE BEAD';
+            wMsg.textContent = 'Seam ' + wSeam + ' of 5 — stop the torch in the green zone. Dead center is a GOLD BEAD.';
+            if (wRaf) { cancelAnimationFrame(wRaf); }
+            wRaf = requestAnimationFrame(wLoop);
+          }
+          function wEndRound() {
+            wState = 'idle';wBest=DDGameRoom.saveBest(wKEY,wPoints);
+            wSeamEl.textContent = '5 / 5';
+            wBtn.textContent = wScore>=3?'▶ Level '+(wLevel+1):'Play again';wHud(true);
+            wMsg.textContent = 'Round done! Score: ' + wScore + ' of 5 beads' +
+              (wGolds ? ' — with ' + wGolds + ' GOLD BEAD' + (wGolds > 1 ? 'S' : '') + '!' : '.') +
+              (wScore === 5 ? ' Perfect round — every seam laid clean.' : ' Tap Play again to run it back.');
+          }
+          wBtn.addEventListener('click', function () {
+            DDGameRoom.activate('weld-seam');
+            if (wState === 'idle') {
+              if(wSeam>=5&&wScore>=3)wLevel++;
+              wSeam = 0; wScore = 0; wGolds = 0; wPoints=0;wStreak=0;wPaused=false;
+              wBeads.innerHTML = '';
+              wScoreEl.textContent = '0';
+              wNextSeam();
+            } else if (wState === 'sweep') {
+              wState = 'stopped';
+              if (wRaf) { cancelAnimationFrame(wRaf); }
+              var d = Math.abs(wPos - wZoneC);
+              if (d <= GOLD_W / 2) {
+                wScore++; wGolds++;wStreak++;wPoints+=100+(wStreak-1)*20;DDGameRoom.flash(wTrack);
+                wDrawBead(wPos, '#ffc400');
+                wMsg.textContent = 'GOLD BEAD! Dead center. ' + wScore + ' of 5 seams good.';
+              } else if (d <= ZONE_W / 2) {
+                wScore++;wStreak++;wPoints+=60+(wStreak-1)*15;
+                wDrawBead(wPos, '#39FF14');
+                wMsg.textContent = 'Good bead! In the zone. ' + wScore + ' of 5 seams good.';
+              } else {
+                wStreak=0;if(d<=ZONE_W/2+6)wPoints+=15;
+                wDrawBead(wPos, '#b3261e');
+                wMsg.textContent = 'Missed the zone — that seam needs a rework.';
+              }
+              wScoreEl.textContent = String(wScore);wHud(true);
+              wBtn.textContent = wSeam >= 5 ? 'See the score' : 'Next seam';
+            } else if (wState === 'stopped') {
+              if (wSeam >= 5) { wEndRound(); } else { wNextSeam(); }
+            }
+          });
+          document.getElementById('weldPause').addEventListener('click',function(){if(wState!=='sweep'){wMsg.textContent='Pause works while the torch is sweeping.';return}wPaused=!wPaused;this.textContent=wPaused?'▶ Keep welding':'⏸ Pause';wMsg.textContent=wPaused?'Paused — torch held safe.':'Torch moving — stop it in the green!';wHud(true);if(!wPaused){wLast=0;wRaf=requestAnimationFrame(wLoop)}});
+          document.getElementById('weldRestart').addEventListener('click',function(){DDGameRoom.activate('weld-seam');wState='idle';wSeam=0;wScore=0;wGolds=0;wPoints=0;wStreak=0;wLevel=1;wPaused=false;wBeads.innerHTML='';wScoreEl.textContent='0';wSeamEl.textContent='-';wBtn.textContent='Start welding';wMsg.textContent='Fresh plate. Tap Start.';if(wRaf)cancelAnimationFrame(wRaf);wHud(true)});
+          wPlaceZone();wHud();
+        }
+
+        /* ---------- Per Diem Catch ---------- */
+        var cCanvas = document.getElementById('catchCanvas');
+        if (cCanvas && cCanvas.getContext) {
+          var cCtx = cCanvas.getContext('2d');
+          var CW = 360, CH = 480;
+          var cScoreEl = document.getElementById('catchScore'),
+              cLivesEl = document.getElementById('catchLives'),
+              cMsg = document.getElementById('catchMsg'),
+              cOver = document.getElementById('catchOver'),
+              cFinal = document.getElementById('catchFinal'),
+              cStartBtn = document.getElementById('catchStart');
+          var cRunning = false, cRaf = null, cLast = 0, cElapsed = 0, cSpawnT = 0;
+          var cHatX = CW / 2, cScore = 0, cLives = 3, cItems = [];
+          var cHeldL = false, cHeldR = false, cDragX = null;
+          var cPaused=false,cStreak=0,cLevel=1,cSecs=0,cKEY='dd-game-per-diem-catch-best-v1',cBest=DDGameRoom.best(cKEY);
+          function cHud(f){cLevel=1+Math.floor(cElapsed/20000);DDGameRoom.hud('catchHud',['🧢 Level <b>'+cLevel+'</b>','🔥 Catch streak <b>'+cStreak+'</b>','❤️ <b>'+cLives+'</b>','🏆 Best <b>'+cBest+'</b>']);DDGameRoom.report('per-diem-catch',cScore,'Score',{level:cLevel,streak:cStreak,progress:cLives+' lives',status:cPaused?'paused':cRunning?'catching':'ready'},f)}
+          var C_KINDS = [
+            { kind: 'check', label: 'CHECK', bg: '#eaffea', bd: '#1d7a1d', tx: '#145214', good: true, pts: 10, w: 0.45 },
+            { kind: 'lunch', label: 'LUNCH', bg: '#FF6A00', bd: '#7a3400', tx: '#ffffff', good: true, pts: 5, w: 0.25 },
+            { kind: 'bill', label: 'BILL', bg: '#fde8e8', bd: '#b3261e', tx: '#b3261e', good: false, pts: 0, w: 0.15 },
+            { kind: 'wrench', label: 'WRENCH', bg: '#d7dde2', bd: '#444c52', tx: '#2b3136', good: false, pts: 0, w: 0.15 }
+          ];
+          function cPickKind() {
+            var r = Math.random(), acc = 0, i;
+            for (i = 0; i < C_KINDS.length; i++) { acc += C_KINDS[i].w; if (r <= acc) { return C_KINDS[i]; } }
+            return C_KINDS[0];
+          }
+          function cRoundRect(x, y, w, h, r) {
+            cCtx.beginPath();
+            cCtx.moveTo(x + r, y);
+            cCtx.arcTo(x + w, y, x + w, y + h, r);
+            cCtx.arcTo(x + w, y + h, x, y + h, r);
+            cCtx.arcTo(x, y + h, x, y, r);
+            cCtx.arcTo(x, y, x + w, y, r);
+            cCtx.closePath();
+          }
+          function cReset() {
+            cHatX = CW / 2; cScore = 0; cLives = 3; cItems = []; cElapsed = 0; cSpawnT = 300; cPaused=false;cStreak=0;cLevel=1;cSecs=0;cHeldL=cHeldR=false;cDragX=null;
+            cScoreEl.textContent = '0'; cLivesEl.textContent = '3';
+          }
+          function cStart() {
+            DDGameRoom.activate('per-diem-catch');cReset();
+            cRunning = true;document.getElementById('catchPause').textContent='⏸ Pause';cHud(true);
+            cOver.hidden = true;
+            cStartBtn.textContent = 'Restart the catch';
+            cMsg.textContent = 'Catch the checks and lunches — let the bills and wrenches fall!';
+            cLast = 0;
+            if (cRaf) { cancelAnimationFrame(cRaf); }
+            cRaf = requestAnimationFrame(cLoop);
+          }
+          function cGameOver() {
+            cRunning = false;cBest=DDGameRoom.saveBest(cKEY,cScore);cHud(true);
+            cFinal.textContent = 'Score: ' + cScore + ' · Best: ' + cBest + ' · Level ' + cLevel;
+            cOver.hidden = false;
+            cMsg.textContent = 'Shift over! Tap Restart to catch again.';
+          }
+          function cSpawn() {
+            cItems.push({
+              k: cPickKind(),
+              x: 8 + Math.random() * (CW - 74), y: -34, w: 58, h: 30,
+              vy: 130 + Math.random() * 60 + Math.min(120, cElapsed / 1000 * 3)
+            });
+          }
+          function cLoop(t) {
+            if (!cRunning||cPaused) { return; }
+            if (!cLast) { cLast = t; }
+            var dt = Math.min(50, t - cLast); cLast = t;
+            cElapsed += dt;
+            if(Math.floor(cElapsed/1000)>cSecs){cSecs=Math.floor(cElapsed/1000);cScore+=1;cScoreEl.textContent=String(cScore);cHud()}
+            if (cHeldL) { cHatX -= 300 * dt / 1000; }
+            if (cHeldR) { cHatX += 300 * dt / 1000; }
+            if (cDragX !== null) { cHatX += (cDragX - cHatX) * Math.min(1, dt / 60); }
+            cHatX = Math.max(38, Math.min(CW - 38, cHatX));
+            cSpawnT -= dt;
+            if (cSpawnT <= 0) { cSpawn(); cSpawnT = Math.max(400, 760 - cElapsed / 1000 * 6) + Math.random() * 220; }
+            var i, it;
+            for (i = cItems.length - 1; i >= 0; i--) {
+              it = cItems[i];
+              it.y += it.vy * dt / 1000;
+              if (it.y > CH + 40) { cItems.splice(i, 1); continue; }
+              if (it.y + it.h >= CH - 56 && it.y + it.h <= CH - 4 && Math.abs(it.x + it.w / 2 - cHatX) < 48) {
+                cItems.splice(i, 1);
+                if (it.k.good) {
+                  cStreak++;var bonus=cStreak%5===0?15:0;cScore += it.k.pts+bonus; cScoreEl.textContent = String(cScore);DDGameRoom.flash(cCanvas);
+                  cMsg.textContent = (it.k.kind === 'check' ? 'Per-diem check caught!' : 'Lunch box caught!')+(bonus?' 🔥 Streak bonus +15!':'');cHud(true);
+                } else {
+                  cStreak=0;cLives--; cLivesEl.textContent = String(cLives);cHud(true);
+                  cMsg.textContent = it.k.kind === 'bill' ? 'A bill landed in the hat — that costs a life!' : 'Wrench in the hat — that costs a life!';
+                  if (cLives <= 0) { cDraw(); cGameOver(); return; }
+                }
+              }
+            }
+            cDraw();
+            cRaf = requestAnimationFrame(cLoop);
+          }
+          function cDrawItem(it) {
+            cRoundRect(it.x, it.y, it.w, it.h, 5);
+            cCtx.fillStyle = it.k.bg; cCtx.fill();
+            cCtx.lineWidth = 2; cCtx.strokeStyle = it.k.bd; cCtx.stroke();
+            cCtx.fillStyle = it.k.tx;
+            cCtx.font = '700 11px Barlow, sans-serif';
+            cCtx.textAlign = 'center'; cCtx.textBaseline = 'middle';
+            cCtx.fillText(it.k.label, it.x + it.w / 2, it.y + it.h / 2 + 1);
+          }
+          function cDrawHat() {
+            var y = CH - 34;
+            cCtx.fillStyle = '#FF6A00';
+            cCtx.beginPath(); cCtx.arc(cHatX, y, 26, Math.PI, 0); cCtx.fill();
+            cCtx.fillRect(cHatX - 37, y - 3, 74, 7);
+            cCtx.fillStyle = '#c24e06';
+            cCtx.fillRect(cHatX - 37, y + 4, 74, 3);
+            cCtx.fillStyle = '#17181a';
+            cCtx.font = '700 12px Barlow, sans-serif';
+            cCtx.textAlign = 'center'; cCtx.textBaseline = 'middle';
+            cCtx.fillText('DD', cHatX, y - 12);
+          }
+          function cDraw() {
+            cCtx.fillStyle = '#26262a'; cCtx.fillRect(0, 0, CW, CH);
+            cCtx.fillStyle = '#1b1b1e'; cCtx.fillRect(0, CH - 14, CW, 14);
+            cCtx.fillStyle = '#39FF14'; cCtx.fillRect(0, CH - 16, CW, 2);
+            var i;
+            for (i = 0; i < cItems.length; i++) { cDrawItem(cItems[i]); }
+            cDrawHat();
+          }
+          function cBindHold(id, isLeft) {
+            var b = document.getElementById(id);
+            b.addEventListener('pointerdown', function (e) {
+              e.preventDefault();
+              if (isLeft) { cHeldL = true; cHatX -= 22; } else { cHeldR = true; cHatX += 22; }
+            });
+            ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+              b.addEventListener(ev, function () { if (isLeft) { cHeldL = false; } else { cHeldR = false; } });
+            });
+          }
+          cBindHold('catchLeft', true);
+          cBindHold('catchRight', false);
+          function cCanvasPos(e) {
+            var r = cCanvas.getBoundingClientRect();
+            return (e.clientX - r.left) * (CW / r.width);
+          }
+          cCanvas.style.touchAction = 'none';
+          cCanvas.addEventListener('pointerdown', function (e) { cDragX = cCanvasPos(e); });
+          cCanvas.addEventListener('pointermove', function (e) { if (cDragX !== null) { cDragX = cCanvasPos(e); } });
+          ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+            cCanvas.addEventListener(ev, function () { cDragX = null; });
+          });
+          window.addEventListener('keydown', function (e) {
+            if (!cRunning||DDGameRoom.active()!=='per-diem-catch') { return; }
+            var t = e.target;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) { return; }
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { cHeldL = true; }
+            else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { cHeldR = true; }
+          });
+          window.addEventListener('keyup', function (e) {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { cHeldL = false; }
+            else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { cHeldR = false; }
+          });
+          cStartBtn.addEventListener('click', cStart);
+          document.getElementById('catchRestart').addEventListener('click', cStart);
+          document.getElementById('catchPause').addEventListener('click',function(){if(!cRunning){cMsg.textContent='Start catching first.';return}cPaused=!cPaused;cHeldL=cHeldR=false;this.textContent=cPaused?'▶ Keep catching':'⏸ Pause';cMsg.textContent=cPaused?'Paused — shift on hold.':'Catch the good stuff!';cHud(true);if(!cPaused){cLast=0;cRaf=requestAnimationFrame(cLoop)}});
+          cReset();cDraw();cHud();
+        }
+
+        /* ---------- Rust Blast ---------- */
+        var rGrid = document.getElementById('rustGrid');
+        if (rGrid) {
+          var rScoreEl = document.getElementById('rustScore'),
+              rMissEl = document.getElementById('rustMiss'),
+              rTimeEl = document.getElementById('rustTime'),
+              rMsg = document.getElementById('rustMsg'),
+              rBtn = document.getElementById('rustBtn');
+          var rCells = [], rPlaying = false, rCleaned = 0, rMissed = 0, rTimeLeft = 30;
+          var rTickId = null, rSpawnId = null, rRound = 0, ri;
+          var rPoints=0,rStreak=0,rLevel=1,rPaused=false,rKEY='dd-game-rust-blast-best-v1',rBest=DDGameRoom.best(rKEY);
+          function rHud(f){rLevel=1+Math.floor(rCleaned/10);DDGameRoom.hud('rustHud',['💥 Level <b>'+rLevel+'</b>','🔥 Streak <b>'+rStreak+'</b>','💯 <b>'+rPoints+'</b>','🏆 Best <b>'+rBest+'</b>','⭐ Gold rust <b>+50</b>']);DDGameRoom.report('rust-blast',rPoints,'Points',{level:rLevel,streak:rStreak,progress:rCleaned+' cleaned',status:rPaused?'paused':rPlaying?'blasting':'ready'},f)}
+          for (ri = 0; ri < 16; ri++) {
+            var rc = document.createElement('div');
+            rc.className = 'rust-cell';
+            rGrid.appendChild(rc);
+            rCells.push(rc);
+          }
+          function rClearSpots() {
+            for (var j = 0; j < rCells.length; j++) { rCells[j].innerHTML = ''; }
+          }
+          function rSpawn(myRound) {
+            if (!rPlaying || myRound !== rRound) { return; }
+            if(rPaused){rSpawnId=setTimeout(function(){rSpawn(myRound)},250);return}
+            var empty = [], j;
+            for (j = 0; j < rCells.length; j++) { if (!rCells[j].firstChild) { empty.push(rCells[j]); } }
+            if (empty.length) {
+              var cell = empty[Math.floor(Math.random() * empty.length)];
+              var s = document.createElement('button');
+              s.type = 'button';
+              var gold=Math.random()<0.12;s.className = 'rust-spot'+(gold?' gold':'');
+              s.setAttribute('aria-label', 'Rust spot — tap to blast it clean');
+              var alive = true;
+              var exp;
+              (function arm(){exp=setTimeout(function(){
+                if(!alive||!rPlaying||myRound!==rRound)return;
+                if(rPaused){arm();return}
+                alive=false;rStreak=0;rMissed++;rMissEl.textContent=String(rMissed);rHud();
+                if(s.parentNode)s.parentNode.removeChild(s);
+              },Math.max(650,1050-(rLevel-1)*90))})();
+              s.addEventListener('click', function () {
+                if (!rPlaying || rPaused || !alive || myRound !== rRound) { return; }
+                alive = false;
+                clearTimeout(exp);
+                rCleaned++;rStreak++;rPoints+=gold?50:10+Math.min(20,(rStreak-1)*2); rScoreEl.textContent = String(rCleaned);DDGameRoom.flash(s);rHud(true);
+                s.classList.add('clean');
+                s.disabled = true;
+                setTimeout(function () { if (s.parentNode) { s.parentNode.removeChild(s); } }, 200);
+              });
+              cell.appendChild(s);
+            }
+            var delay = Math.max(260, 640 - (30 - rTimeLeft) * 12 - (rLevel-1)*50);
+            rSpawnId = setTimeout(function () { rSpawn(myRound); }, delay + Math.random() * 160);
+          }
+          function rEndRound() {
+            rPlaying = false;rPaused=false;rBest=DDGameRoom.saveBest(rKEY,rPoints);rHud(true);
+            if (rTickId) { clearInterval(rTickId); rTickId = null; }
+            if (rSpawnId) { clearTimeout(rSpawnId); rSpawnId = null; }
+            rClearSpots();
+            rTimeEl.textContent = '0';
+            rBtn.disabled = false;
+            rBtn.textContent = 'Play again';
+            rMsg.textContent = 'Time! '+rPoints+' points — you blasted ' + rCleaned + ' rust spots clean' +
+              (rMissed ? ', ' + rMissed + ' got away' : ' — and none got away') + '. ' +
+              (rCleaned >= 25 ? 'That plate is ready to coat!' : 'Tap Play again to beat your score.');
+          }
+          rBtn.addEventListener('click', function () {
+            DDGameRoom.activate('rust-blast');rRound++;rPoints=0;rStreak=0;rLevel=1;rPaused=false;document.getElementById('rustPause').textContent='⏸ Pause';
+            var myRound = rRound;
+            rCleaned = 0; rMissed = 0; rTimeLeft = 30;
+            rScoreEl.textContent = '0'; rMissEl.textContent = '0'; rTimeEl.textContent = '30';
+            rClearSpots();
+            rPlaying = true;
+            rBtn.disabled = true;
+            rBtn.textContent = 'Blasting…';
+            rMsg.textContent = 'Blast every rust spot before it fades!';
+            rSpawn(myRound);
+            if (rTickId) { clearInterval(rTickId); }
+            rHud(true);
+            rTickId = setInterval(function () {
+              if(rPaused)return;
+              rTimeLeft = Math.max(0, rTimeLeft - 0.1);
+              rTimeEl.textContent = String(Math.ceil(rTimeLeft));
+              if (rTimeLeft <= 0) { rEndRound(); }
+            }, 100);
+          });
+          document.getElementById('rustPause').addEventListener('click',function(){if(!rPlaying){rMsg.textContent='Start blasting first.';return}rPaused=!rPaused;this.textContent=rPaused?'▶ Keep blasting':'⏸ Pause';rMsg.textContent=rPaused?'Paused — nozzle down, clock stopped.':'Blast every rust spot!';rHud(true)});
+          rHud();
+        }
+      })();
+      </script>
+
+      <footer>
+        <div class="stripe" aria-hidden="true"></div>
+        <div class="contact">
+          <p class="biz">Dismukes Recruiting</p>
+          <p><a class="taplink" href="tel:+14235239361">(423) 523-9361</a></p>
+          <p><a class="taplink" href="mailto:destindismukes1@gmail.com">destindismukes1@gmail.com</a></p>
+          <p><a class="taplink" href="mailto:destindismukes2@gmail.com">destindismukes2@gmail.com</a></p>
+          <p><a class="taplink" href="https://dismukesrecruiting.com" target="_blank" rel="noopener">dismukesrecruiting.com</a></p>
+        </div>
+      </footer>
+    </div>
+  <script data-goatcounter="https://dismukesrecruiting.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!-- PASS IT ON — share row (built 2026-12-03) -->
+<section aria-label="Pass it on" style="max-width:720px;margin:30px auto;padding:20px 16px;text-align:center;">
+  <p style="font-size:20px;font-weight:700;margin:0 0 6px;">Pass it on</p>
+  <p style="margin:0 0 14px;opacity:.85;">Know somebody this could help? Send it their way &mdash; it takes ten seconds.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+    <a href="sms:?&amp;body=Free%20games%20at%20Dismukes%20Recruiting%20%E2%80%94%20OG%20DD%2C%20the%20Kingdom%20Game%2C%20and%20five%20little%20break%20games.%20Play%3A%20https%3A//dismukesrecruiting.com/games.html" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#39FF14;color:#000000;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit;line-height:1.2;">Text it</a>
+    <a href="mailto:?subject=Free%20games%20%E2%80%94%20Dismukes%20Recruiting&amp;body=Free%20games%20at%20Dismukes%20Recruiting%20%E2%80%94%20OG%20DD%2C%20the%20Kingdom%20Game%2C%20and%20five%20little%20break%20games.%20Play%3A%20https%3A//dismukesrecruiting.com/games.html" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#39FF14;color:#000000;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit;line-height:1.2;">Email it</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdismukesrecruiting.com%2Fgames.html" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#39FF14;color:#000000;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit;line-height:1.2;">Facebook</a>
+    <button type="button" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#39FF14;color:#000000;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit;line-height:1.2;" onclick="var b=this;if(navigator.clipboard){navigator.clipboard.writeText('https://dismukesrecruiting.com/games.html').then(function(){b.textContent='Link copied \u2713';});}">Copy link</button>
+  </div>
+</section>
+
+<script data-dd-immersive data-theme="stars" data-emoji="🎮" data-title="DD Games" data-sub="EVERY GAME · ITS OWN LIVE ROOM" src="assets/dd-immersive.js"></script>
+<footer style="background:#0d0d0d;color:#f2f2f2;padding:18px;text-align:center;font:15px/1.6 system-ui,sans-serif;">Dismukes Recruiting · <a style="color:#9be15d" href="tel:+14235239361">(423) 523-9361</a> · <a style="color:#9be15d" href="https://dismukesrecruiting.com/privacy/">Privacy Policy</a> · <a style="color:#9be15d" href="https://dismukesrecruiting.com/terms/">Terms of Service</a></footer>
+
+<section style="max-width:900px;margin:24px auto;padding:20px;font-family:system-ui,sans-serif">
+  <h2 style="text-align:center">More OG DD Builds</h2>
+  <p style="text-align:center">Every other playable OG DD build from the workshop — same kingdom, different builds.</p>
+  <ul style="line-height:2">
+    <li><a href="og-dd-3d/">OGDD Kingdom Folklore — 3D</a></li>
+    <li><a href="og-dd-play/">OG DD — Mission 1: The White House</a></li>
+    <li><a href="og-dd-video/">OG DD — Kingdom Folklore: The Video Game</a></li>
+    <li><a href="og-dd-tap/">OG DD — The Tap Game</a></li>
+    <li><a href="og-dd-vast/">OG DD — Kingdom Folklore (Vast)</a></li>
+    <li><a href="og-dd-godot/">OG DD — Godot Build</a></li>
+    <li><a href="og-dd-real/">OG DD — Godot Build (Real)</a></li>
+    <li><a href="og-dd-true/">OG DD — Godot Build (True)</a></li>
+    <li><a href="og-dd-path-b/">OG DD — Godot Build (Path B)</a></li>
+  </ul>
+</section>
+<footer style="text-align:center;padding:16px;font-family:system-ui,sans-serif">Dismukes Recruiting — https://dismukesrecruiting.com</footer>
+</body>
+</html>

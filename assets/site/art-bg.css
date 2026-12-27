@@ -1,0 +1,73 @@
+/* ============================================================
+   OUR ART, EVERYWHERE — the site-wide background.
+   Destin's own kingdom art — the OG DD master poster
+   (assets/book-set/kingdom-book-poster.jpg, the poster-v5 art) —
+   sits on a fixed layer behind the page, under a black
+   fade strong enough that every line of text stays crisp.
+   Palette (2026-12-03, Destin's order, late night): black,
+   NEON GREEN (#39FF14) and NEON ORANGE (#FF6A00), with his
+   art everywhere — this supersedes the same day's emerald
+   and gold pass on the website only.
+   The same treatment as the hub (/start/): fixed layers, not
+   background-attachment, so the art sits still on phones.
+   Readability wins over art, always.
+   ============================================================ */
+html { background: #000000; }
+body.art-bg { background-color: transparent; }
+body.art-bg::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-color: #000000;
+  background-image: url(../book-set/kingdom-book-poster.jpg), url(camo-kingdom.jpg);
+  background-position: center, center;
+  background-size: cover, 720px 720px;
+  background-repeat: no-repeat, repeat;
+  background-blend-mode: normal, soft-light;
+}
+body.art-bg::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.80), rgba(0,0,0,.88) 45%, rgba(0,0,0,.94));
+}
+
+/* Light-designed pages: the same art on the same fixed layers,
+   but the tint is a clean pale green-white wash, so their dark
+   words stay just as crisp as the hub's light words do on the
+   black-green.
+   - art-bg-light (Watch Hawk): light wash in every mode — that
+     page keeps its light design on any phone.
+   - art-bg-auto (Games, Need a Crew, DD Life): those pages flip
+     to their own dark colors on a dark-mode phone, so the wash
+     flips with them — straight back to the black-green fade. */
+body.art-bg-light::after,
+body.art-bg-auto::after {
+  background: linear-gradient(rgba(246,246,246,.88), rgba(243,243,243,.93) 45%, rgba(241,241,241,.95));
+}
+@media (prefers-color-scheme: dark) {
+  body.art-bg-auto::after {
+    background: linear-gradient(rgba(0,0,0,.80), rgba(0,0,0,.88) 45%, rgba(0,0,0,.94));
+  }
+}
+
+/* Per-page art (2026-12-03, Destin's order: "make the site out
+   of art, for the color") — each page sits on its OWN piece of
+   his locked art, under the same black-green fade, so the whole
+   site is made of his artwork and the words stay crisp.
+   - Games: the Land War art (the Three Wars).
+   - ANKH show page: ANKH's own art. */
+body.art-bg-wars::before {
+  background-image: url(../../art/war-land-sm.jpg), url(camo-kingdom.jpg);
+  background-size: cover, 720px 720px;
+  background-repeat: no-repeat, repeat;
+  background-blend-mode: normal, soft-light;
+}
+body.art-bg-ankh::before {
+  background-image: url(../../art/ankh-the-living-key.webp), url(camo-kingdom.jpg);
+  background-size: cover, 720px 720px;
+  background-repeat: no-repeat, repeat;
+  background-blend-mode: normal, soft-light;
+}
+
+/* CAMO (2026-12-03, Destin's order): "the camouflage is our art
+   together" — a camo tile built from his own kingdom pattern
+   (ankhs, crosses, compasses, crowns) in his deep green, black
+   and gold, blended soft-light into the art layer on every page,
+   so the whole site wears the camo and the words stay crisp. */

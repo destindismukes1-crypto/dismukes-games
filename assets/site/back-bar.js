@@ -1,0 +1,24 @@
+/* Was Dec 17: big BACK on every door. Dec 24, 2026 (Destin): the
+   BACK / ALL BOARDS / CALL strip is OFF every page, no exceptions.
+   This file now only makes sure the one bottom bar (app-tabs.js)
+   loads on doors that do not already carry it. */
+(function () {
+  if (document.getElementById("ddBackBar")) return;
+  /* Dec 24, 2026 (Destin, live call #5 — OVERRIDES the earlier
+     room-by-room removal): "No back and all boards call on no page.
+     Like we ripped them off the other pages. Go to all the pages and
+     take them off." The under-banner strip (← BACK / ALL BOARDS /
+     CALL) is removed from EVERY page, no exceptions — /boards/
+     included. This script no longer builds the strip at all; it only
+     keeps the bottom-bar loader below. The one bottom bar is NOT
+     this strip and stays. */
+  /* Dec 17: same nine-tap bottom bar stays up inside Dismukes, so a
+     door never throws the app away. Fullscreen game pages are the
+     exception: their controls keep the bottom of the screen. */
+  if (!/^\/(og-dd-world|watch-hawk-game)(\/|$)/.test(location.pathname) &&
+      !document.querySelector('script[src*="app-tabs.js"]')) {
+    var tabs = document.createElement("script");
+    tabs.src = "../assets/site/app-tabs.js?v=20261224-onechrome";
+    document.body.appendChild(tabs);
+  }
+})();

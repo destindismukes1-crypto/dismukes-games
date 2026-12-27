@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Little DD — Tire Stack — Dismukes Recruiting</title>
+    <meta name="description" content="Little DD is stacking tires at the jobsite. Time your drop, land each tire square on the stack, and build the tallest stack you can. Free game from Dismukes Recruiting." />
+    <style>
+      :root { --green:#39FF14; --orange:#FF6A00; --panel:#111; --line:#2c2c2c; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:#000; color:#f2f2f2; font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif; }
+      .wrap { max-width:520px; margin:0 auto; padding:20px 16px 40px; }
+      .back { color:var(--green); font-weight:700; text-decoration:none; }
+      h1 { font-size:clamp(1.9rem,8vw,2.7rem); line-height:1.02; margin:12px 0 6px; text-transform:uppercase; }
+      h1 .accent { color:var(--orange); }
+      .sub { color:#c9c9c9; margin:0 0 12px; }
+      .hud { display:flex; gap:18px; flex-wrap:wrap; font-size:1.05rem; margin:0 0 10px; }
+      .hud strong { font-size:1.3rem; color:var(--green); }
+      .stage { position:relative; border:2px solid var(--line); border-radius:14px; overflow:hidden; background:#0d141b; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+      canvas { display:block; width:100%; height:auto; }
+      .overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:rgba(0,0,0,.85); padding:20px; }
+      .overlay[hidden] { display:none; }
+      .overlay h2 { margin:0 0 8px; font-size:1.7rem; text-transform:uppercase; }
+      .overlay p { margin:0 0 16px; color:#ddd; max-width:30em; }
+      .big-btn { background:var(--green); color:#000; border:0; border-radius:999px; padding:16px 38px; font-size:1.25rem; font-weight:800; cursor:pointer; min-height:56px; }
+      .big-btn:active { transform:scale(.97); }
+      .drop-row { margin-top:12px; }
+      .drop-btn { background:var(--orange); color:#000; border:0; border-radius:999px; padding:16px 52px; font-size:1.35rem; font-weight:800; cursor:pointer; min-height:60px; width:100%; }
+      .drop-btn:active { transform:scale(.97); }
+      .drop-btn:disabled { opacity:.35; }
+      .share { margin-top:18px; text-align:center; color:#c9c9c9; font-size:.98rem; }
+      .share a { color:var(--orange); font-weight:700; }
+    </style>
+  <link rel="canonical" href="https://dismukesrecruiting.com/tire-stack/">
+<meta property="og:title" content="Little DD — Tire Stack — Dismukes Recruiting">
+<meta property="og:description" content="Little DD is stacking tires at the jobsite. Time your drop, land each tire square on the stack, and build the tallest stack you can. Free game from Dismukes Recruiting.">
+<meta property="og:image" content="https://dismukesrecruiting.com/site-icon-512.png">
+<meta property="og:url" content="https://dismukesrecruiting.com/tire-stack/">
+<meta property="og:type" content="website">
+<script data-goatcounter="https://dismukesrecruiting.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="../index.html">&larr; All games</a>
+      <h1>Little DD — <span class="accent">Tire Stack</span></h1>
+      <p class="sub">The crane swings a tire back and forth over the stack. Drop it square, or it bounces off and the run is done.</p>
+      <p class="hud">Stacked: <strong id="score">0</strong> &middot; Best: <strong id="best">0</strong> &middot; <span id="msg">Line it up over the stack, then drop.</span></p>
+      <div class="stage">
+        <canvas id="cv" width="360" height="440"></canvas>
+        <div class="overlay" id="startOver">
+          <h2>Tire Stack</h2>
+          <p>Little DD is working the crane. A tire swings over the stack — tap DROP (or tap the yard) when it lines up. Land it square to keep stacking. One bad drop ends the run.</p>
+          <button class="big-btn" id="startBtn" type="button">START</button>
+        </div>
+        <div class="overlay" id="endOver" hidden>
+          <h2>Stack Down</h2>
+          <p id="finalMsg"></p>
+          <button class="big-btn" id="againBtn" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+      <div class="drop-row">
+        <button class="drop-btn" id="dropBtn" type="button" disabled>DROP THE TIRE</button>
+      </div>
+      <p class="share">From <strong>Dismukes Recruiting</strong> — steady hands, honest work. Call <a href="tel:+14235239361">(423) 523-9361</a> &middot; <a href="https://dismukesrecruiting.com/apply.html">Apply free</a></p>
+    </div>
+    <script>
+      var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+      var W = 360, H = 440, TW = 92, TH = 26;
+      var running = false;
+      var stack = [];            // x centers of landed tires, bottom first
+      var swingX = W / 2, swingDir = 1, swingSpeed = 130;
+      var falling = null;        // {x, y, vy}
+      var score = 0, best = 0, lastT = 0;
+      var scoreEl = document.getElementById('score'), bestEl = document.getElementById('best'),
+          msgEl = document.getElementById('msg'), dropBtn = document.getElementById('dropBtn');
+
+      function groundY() { return H - 26; }
+      function stackTopY() { return groundY() - stack.length * TH; }   // y of the top surface of the stack
+      function swingTireY() { return Math.max(64, stackTopY() - 108); } // center y of the swinging tire
+
+      function drawTire(x, y, hub) {
+        ctx.fillStyle = '#15181c';
+        ctx.beginPath(); ctx.ellipse(x, y, TW / 2, TH / 2 + 4, 0, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#2e343b'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(x, y, TW / 2 - 4, TH / 2, 0, 0, 7); ctx.stroke();
+        ctx.fillStyle = hub;
+        ctx.beginPath(); ctx.ellipse(x, y, 17, 8, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#0d141b';
+        ctx.beginPath(); ctx.ellipse(x, y, 6, 3.4, 0, 0, 7); ctx.fill();
+      }
+      function draw() {
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#12242f'); g.addColorStop(1, '#241f16');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // ground
+        ctx.fillStyle = '#3a3527'; ctx.fillRect(0, groundY(), W, H - groundY());
+        ctx.fillStyle = '#57492e'; ctx.fillRect(0, groundY(), W, 5);
+        // landing guide when the stack is empty
+        if (stack.length === 0) {
+          ctx.strokeStyle = 'rgba(57,255,20,.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+          ctx.strokeRect(W / 2 - TW / 2, groundY() - TH, TW, TH); ctx.setLineDash([]);
+        }
+        // landed tires
+        for (var i = 0; i < stack.length; i++) {
+          drawTire(stack[i], groundY() - i * TH - TH / 2, i === stack.length - 1 ? '#f5b921' : '#8a929c');
+        }
+        // falling tire
+        if (falling) drawTire(falling.x, falling.y, '#f5b921');
+        // crane arm + cable + swinging tire
+        if (running && !falling) {
+          ctx.fillStyle = '#4a5058'; ctx.fillRect(0, 26, W, 10);
+          ctx.strokeStyle = '#aab3bc'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(swingX, 36); ctx.lineTo(swingX, swingTireY() - TH / 2); ctx.stroke();
+          drawTire(swingX, swingTireY(), '#f5b921');
+          // Little DD working the crane cab
+          ctx.fillStyle = '#FF6A00'; ctx.fillRect(6, 4, 34, 22);
+          ctx.fillStyle = '#f5b921'; ctx.beginPath(); ctx.arc(23, 4, 7, Math.PI, 0); ctx.fill();
+        }
+        // the dog watching from the side
+        ctx.fillStyle = '#8a6b42';
+        ctx.beginPath(); ctx.ellipse(322, H - 14, 20, 9, 0, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(301, H - 22, 8, 0, 7); ctx.fill();
+        ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(298, H - 23, 1.6, 0, 7); ctx.fill();
+      }
+      function endRun() {
+        running = false;
+        dropBtn.disabled = true;
+        best = Math.max(best, score); bestEl.textContent = best;
+        document.getElementById('finalMsg').textContent =
+          'You stacked ' + score + (score === 1 ? ' tire' : ' tires') + ' before one bounced off. ' +
+          (score >= 10 ? 'That is a foreman-level stack.' : score >= 5 ? 'Solid stack — the crew approves.' : 'Little DD says run it back and stack higher.');
+        document.getElementById('endOver').hidden = false;
+        draw();
+        if (window.DDG && DDG.ended) DDG.ended();
+      }
+      function landCheck() {
+        var topX = stack.length ? stack[stack.length - 1] : W / 2;
+        var off = Math.abs(falling.x - topX);
+        if (off <= TW * 0.42) {
+          stack.push(falling.x);
+          score++; scoreEl.textContent = score;
+          msgEl.textContent = off <= TW * 0.16 ? 'Dead square! Beautiful.' : 'It holds — a little wobble, but it holds.';
+          falling = null;
+          swingSpeed = 130 + score * 14;
+          if (window.DDG && DDG.landed) DDG.landed(off);
+        } else {
+          msgEl.textContent = 'Off the stack — down it comes!';
+          falling = null;
+          endRun();
+        }
+      }
+      function frame(t) {
+        if (!running) return;
+        if (window.__ddPaused) { lastT = 0; requestAnimationFrame(frame); return; }
+        var dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016); lastT = t;
+        if (!falling) {
+          swingX += swingDir * swingSpeed * dt;
+          if (swingX > W - TW / 2 - 6) { swingX = W - TW / 2 - 6; swingDir = -1; }
+          if (swingX < TW / 2 + 6) { swingX = TW / 2 + 6; swingDir = 1; }
+        } else {
+          falling.vy += 1600 * dt;
+          falling.y += falling.vy * dt;
+          var targetY = stackTopY() - TH / 2;
+          if (falling.y >= targetY) { falling.y = targetY; landCheck(); }
+        }
+        draw();
+        if (running) requestAnimationFrame(frame);
+      }
+      function drop() {
+        if (!running || falling) return;
+        falling = { x: swingX, y: swingTireY(), vy: 0 };
+      }
+      function start() {
+        if (window.DDG && DDG.setup) DDG.setup();
+        stack = []; falling = null; score = 0; scoreEl.textContent = '0';
+        swingX = W / 2; swingDir = 1; swingSpeed = 130;
+        msgEl.textContent = 'Line it up over the stack, then drop.';
+        document.getElementById('startOver').hidden = true;
+        document.getElementById('endOver').hidden = true;
+        dropBtn.disabled = false;
+        running = true; lastT = 0;
+        requestAnimationFrame(frame);
+      }
+      dropBtn.addEventListener('click', drop);
+      cv.addEventListener('pointerdown', drop);
+      document.getElementById('startBtn').addEventListener('click', start);
+      document.getElementById('againBtn').addEventListener('click', start);
+      draw();
+    </script>
+  <script>
+/* DD upgrade + this game's own live room: a separate Supabase realtime
+   room/channel for this one game (rooms share the Supabase project; they
+   are not separate physical servers). Real players only — no bots, no
+   fake counts, nothing to buy. */
+window.DDG=(()=>{let last=null,st=null,hs=[],pBtn=null,tEl=null,tT=0,sT=0,sTimer=0,cT=0,cTimer=0;
+ const iv=setInterval(()=>{if(window.DDServer){clearInterval(iv);hs.forEach(f=>DDServer.onState(f));
+  DDServer.ready.then(()=>{if(last)DDServer.sendScore(last[0],last[1]);if(st)DDServer.sendState(st,true)}).catch(()=>{})}},150);
+ return {
+ score(n,l){n=Math.round(+n||0);if(last&&last[0]===n&&last[1]===l)return;last=[n,l];
+  const send=()=>{cT=Date.now();if(window.DDServer)DDServer.sendScore(last[0],last[1])};
+  if(Date.now()-cT>=280)send();else{clearTimeout(cTimer);cTimer=setTimeout(send,300)}},
+ state(o){st={...(st||{}),...o};const send=()=>{sT=Date.now();if(window.DDServer)DDServer.sendState(st,true)};
+  if(Date.now()-sT>=160)send();else{clearTimeout(sTimer);sTimer=setTimeout(send,175)}},
+ onState(f){hs.push(f);if(window.DDServer)DDServer.onState(f)},
+ load(k,d){try{return {...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},
+ save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ bar(anchor){if(!document.getElementById('ddUpCss')){const s=document.createElement('style');s.id='ddUpCss';
+  s.textContent='#ddUp{margin:10px auto;padding:10px 12px;max-width:560px;background:#071006e6;color:#eaffea;border:2px solid #39ff14;border-radius:14px;font:700 14px/1.45 system-ui,sans-serif;text-align:center;box-sizing:border-box}'
+  +'#ddUp .ddRow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:7px}'
+  +'#ddUp button,#ddUp select{border:2px solid #39ff14;background:#123322;color:#fff;border-radius:10px;padding:9px 12px;font-weight:900;font-size:14px;cursor:pointer;min-height:40px}'
+  +'#ddUp button:active{transform:scale(.93);background:#39ff14;color:#000}#ddUp button:disabled{opacity:.38}'
+  +'#ddUp button.on{background:#39ff14;color:#000}'
+  +'#ddToast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99995;background:#071006f2;color:#39ff14;border:2px solid #39ff14;border-radius:99px;padding:10px 16px;font:900 15px system-ui,sans-serif;display:none;max-width:92vw;text-align:center;pointer-events:none}';
+  document.head.append(s)}
+  const d=document.createElement('div');d.id='ddUp';
+  if(anchor&&anchor.after)anchor.after(d);else document.body.prepend(d);return d},
+ btn(parent,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b},
+ row(parent){const r=document.createElement('div');r.className='ddRow';parent.append(r);return r},
+ toast(m){if(!tEl){tEl=document.createElement('div');tEl.id='ddToast';document.body.append(tEl)}
+  tEl.textContent=m;tEl.style.display='block';clearTimeout(tT);tT=setTimeout(()=>tEl.style.display='none',2600)},
+ pauseBtn(parent){pBtn=this.btn(parent,'⏸ PAUSE',()=>{window.__ddPaused=!window.__ddPaused;
+   pBtn.textContent=window.__ddPaused?'▶ GO':'⏸ PAUSE';pBtn.classList.toggle('on',!!window.__ddPaused);
+   this.toast(window.__ddPaused?'Paused — tap GO when you are ready':'Go!')});return pBtn},
+ unpause(){window.__ddPaused=false;if(pBtn){pBtn.textContent='⏸ PAUSE';pBtn.classList.remove('on')}}
+ }})();
+</script>
+<script>
+(()=>{ // best finally SAVES, perfect-drop combo, missions, pause
+const KEY='dd-tire-stack-progress',MIS=[5,10,15,20];
+let P=DDG.load(KEY,{best:0,perfects:0,missions:[]}),combo=0;
+best=P.best;bestEl.textContent=best; // glitch fixed: best used to reset every visit
+const bar=DDG.bar(document.querySelector('.hud'));
+const line=document.createElement('div');bar.append(line);const row=DDG.row(bar);
+DDG.pauseBtn(row);DDG.btn(row,'↻ RESTART',()=>{DDG.unpause();start()});
+function render(){const n=MIS.find(m=>!P.missions.includes(m));
+ line.textContent='🛞 '+(n?'🎯 Mission: stack '+n+' tires.':'🏆 Every stack mission done.')+
+  ' Dead-square drops build a combo. Best saved: '+P.best+' · perfect drops all-time: '+P.perfects+
+  (combo>1?' · 🔥 combo ×'+combo:'')+'.'}
+DDG.setup=()=>{combo=0;DDG.unpause();DDG.score(0,'Tires');render()};
+DDG.landed=off=>{if(off<=TW*0.16){combo++;P.perfects++;
+   DDG.toast(combo>1?'🔥 Dead square — combo ×'+combo+'!':'🎯 Dead square!')}
+  else combo=0;
+  MIS.forEach(m=>{if(score>=m&&!P.missions.includes(m)){P.missions.push(m);
+   DDG.toast('🛞 Mission done: '+m+' tires stacked!')}});
+  P.best=Math.max(P.best,score);best=P.best;bestEl.textContent=best;DDG.save(KEY,P);render();
+  DDG.score(score,'Tires');DDG.state({tires:score,combo:combo})};
+DDG.ended=()=>{P.best=Math.max(P.best,score);best=P.best;bestEl.textContent=best;
+ DDG.save(KEY,P);render();DDG.score(score,'Tires')};
+render();DDG.score(0,'Tires');
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" data-dd-game="tire-stack" data-dd-title="Tire Stack" src="../assets/dd-game-server.js"></script>
+<script data-dd-immersive data-theme="dust" data-emoji="🛞" data-title="Tire Stack" data-sub="LITTLE DD ON THE CRANE" src="../assets/dd-immersive.js"></script>
+</body>
+</html>

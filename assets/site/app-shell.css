@@ -1,0 +1,222 @@
+/* Dec 17: one fluent DD app shell.
+   This is the single bottom-bar look for the recruiting homepage,
+   DD Trade Network, and internal app pages: same nine taps, order,
+   icons, labels, height, colors, active door, and safe area.
+   The notifications bell is top-left only; it is never a bottom tap.
+   Fullscreen games keep their compact exit and controls instead. */
+:root{--dd-bar-h:84px}
+
+#ddAppTabs,#appTabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:9000;display:grid;
+  background:rgba(0,0,0,.96);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid #2e2e2e;box-shadow:0 -2px 0 rgba(57,255,20,.55);
+  padding-bottom:env(safe-area-inset-bottom);
+  font-family:Arial,Helvetica,sans-serif;
+  view-transition-name:dd-bottom-bar;
+}
+#ddAppTabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+/* Dec 24, 2026: the network's own bar carries 11 spots (WORLD dead
+   center), 12 when the owner's Command seat is appended. */
+#appTabs{grid-template-columns:repeat(11,minmax(0,1fr))}
+body.dd-owner #appTabs{grid-template-columns:repeat(12,minmax(0,1fr))}
+/* Same look, local stacking: the network menu/story viewers still
+   sit over their bar; internal page clutter does not. */
+#appTabs{z-index:50}
+#appTabs[hidden]{display:none}
+/* The network bar stays up while the real sign-in check finishes
+   and for signed-out guests too: one app frame either way. */
+html[data-dd-saved-session="1"] body[data-auth="checking"] #appTabs{display:grid}
+
+#ddAppTabs a,#appTabs button,#appTabs a{
+  min-width:0;width:auto;margin:0;min-height:82px;border:0;background:transparent;color:#e8e8e8;
+  font:800 clamp(9.5px,2.6vw,12.5px) Arial,sans-serif;letter-spacing:-.3px;
+  white-space:nowrap;cursor:pointer;padding:6px 0;text-align:center;
+  text-decoration:none;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;box-sizing:border-box;position:relative;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#ddAppTabs a span,#appTabs button span,#appTabs a span{
+  display:block;font-size:clamp(20px,5.8vw,25px);line-height:1.15;
+}
+#ddAppTabs a[aria-current="page"],#appTabs button[aria-pressed="true"]{
+  background:#123d08;color:#39FF14;box-shadow:inset 0 4px #39FF14;
+  border-radius:12px 12px 0 0;
+}
+/* Answer the finger at once, before the next page has loaded. */
+#ddAppTabs a:active,#ddAppTabs a.dd-tapped,
+#appTabs button:active,#appTabs a:active,#appTabs a.dd-tapped{
+  filter:brightness(1.6);background:#123d08;color:#39FF14;
+  box-shadow:inset 0 4px #FF6A00;border-radius:12px 12px 0 0;
+}
+#ddAppTabs a:focus-visible,#appTabs button:focus-visible,#appTabs a:focus-visible,
+.dd-bell:focus-visible{outline:3px solid #FF6A00;outline-offset:-3px}
+
+/* Dec 24, 2026 homepage-shot fix (Destin's stated spec): "I want to scroll
+   and see shit" — bottom clearance must cover the bar's full 96px PLUS the
+   WORLD ball's full raised height (16px lift) plus air: 124px total, so the
+   last content on any bar page always rests fully visible above the ball. */
+body.dd-has-app-tabs{padding-bottom:calc(78px + 18px + env(safe-area-inset-bottom))!important}
+/* No second bar stacked here: the homepage Call/Text/Jobs row was
+   removed Dec 17. Getaway tabs ride directly above the app bar;
+   Cowboy DD and the truck keep a clear 10px gap above it. The
+   Cowboy takeover ends above this bar, so the bar stays usable. */
+body.dd-has-app-tabs .tabbar{bottom:calc(var(--dd-bar-h) + env(safe-area-inset-bottom))!important}
+body.dd-has-app-tabs .dd-dock,body.dd-has-app-tabs .truck-dock{
+  bottom:calc(var(--dd-bar-h) + 10px + env(safe-area-inset-bottom))!important;
+}
+
+/* One top bar everywhere: same 72px strip, same spots — bell slot
+   top-left (bell only for signed-in members, slot never moves),
+   wordmark center, MENU top-right. Sticky, so the header stays put
+   while content changes under it. The network's own #ddTopBar is
+   styled to this same height and look. */
+#ddTopShell{
+  position:sticky;top:0;z-index:9001;display:flex;align-items:center;gap:8px;
+  height:72px;min-height:72px;box-sizing:border-box;
+  padding:calc(6px + env(safe-area-inset-top)) 12px 6px;
+  background:rgba(0,0,0,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid #2e2e2e;box-shadow:0 2px 0 rgba(57,255,20,.55);
+  font-family:Arial,Helvetica,sans-serif;
+}
+#ddTopShell .dd-top-left{flex:0 0 58px;width:58px;display:flex;align-items:center;justify-content:center}
+#ddTopShell .dd-top-left:empty::after{content:"";width:58px;height:58px}
+#ddTopShell .dd-wordmark{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-weight:900;letter-spacing:.02em;color:#fff;text-decoration:none}
+#ddTopShell .dd-wordmark>span{font-size:30px;line-height:1}
+#ddTopShell .dd-wordmark strong{font-size:20px;white-space:nowrap;color:#fff}
+#ddTopShell .dd-wordmark em{font-style:normal;color:#39FF14}
+/* Some pages style every link as a big block button; the top bar
+   must look identical anyway, so its links reset that here. */
+#ddTopShell a{width:auto;min-height:0;margin:0;text-decoration:none}
+#ddTopShell .dd-wordmark{background:transparent;border:0;padding:0}
+#ddTopShell .dd-top-menu{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:48px;min-width:52px;padding:0 10px;box-sizing:border-box;border:2px solid #39FF14;border-radius:999px;color:#fff;background:#0d0d0d;font:800 21px/1 Arial,sans-serif;text-decoration:none}
+#ddTopShell .dd-top-menu:active{filter:brightness(1.6);background:#123d08}
+@media(max-width:380px){
+  #ddTopShell .dd-top-left{flex-basis:54px;width:54px}
+  #ddTopShell .dd-top-left:empty::after{width:54px;height:54px}
+  #ddTopShell .dd-wordmark>span{display:none}
+  #ddTopShell .dd-top-menu{min-width:104px}
+}
+
+/* Top-left notifications bell, matching the network bell. It is in
+   the page flow (homepage header or internal back bar), so it never
+   covers a logo, menu, Cowboy, or a form. */
+.dd-bell{
+  position:relative;flex:0 0 58px;width:58px;height:58px;min-height:58px;margin:0;padding:0;
+  border:1px solid #39FF14;border-radius:999px;background:#151515;color:#fff;
+  cursor:pointer;font-family:Arial,Helvetica,sans-serif;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.dd-bell>span:first-child{font-size:30px;line-height:1}
+.dd-bell:active{filter:brightness(1.6);background:#123d08}
+.dd-bell-badge{
+  position:absolute;top:1px;right:1px;min-width:20px;height:20px;padding:0 4px;
+  border-radius:999px;background:#FF6A00;color:#000;border:2px solid #fff;
+  font-size:12px;font-weight:900;line-height:17px;box-sizing:border-box;text-align:center;
+}
+.dd-bell-badge[hidden]{display:none}
+#ddBackBar.dd-back-with-bell{grid-template-columns:58px 1.1fr 1.1fr .7fr}
+#ddBackBar .dd-bell{align-self:center;height:58px;min-height:58px}
+.topbar-in>.dd-bell{margin-left:10px}
+
+@media(max-width:699px){
+  :root{--dd-bar-h:80px}
+  #ddAppTabs a,#appTabs button,#appTabs a{min-height:78px;font-size:12px}
+  #ddAppTabs a span,#appTabs button span,#appTabs a span{font-size:21px}
+}
+@media(max-width:380px){
+  .dd-bell{flex-basis:54px;width:54px;height:54px;min-height:54px}
+  #ddBackBar.dd-back-with-bell{grid-template-columns:54px 1.1fr 1.1fr .7fr}
+  #ddBackBar .dd-bell{height:54px;min-height:54px}
+}
+@media(min-width:700px){
+  #ddAppTabs,#appTabs{
+    max-width:840px;margin:0 auto;border-left:2px solid #39FF14;
+    border-right:2px solid #39FF14;border-radius:18px 18px 0 0;overflow:hidden;
+  }
+}
+
+/* Dec 24, 2026 (Destin, live call — doors jumping the queue): the
+   cross-document view-transition opt-in that used to sit here is
+   GONE. On his phone, door taps were landing in an aborted
+   transition ("ViewTransition opt-in disabled" firing on page
+   after page): the tap looked dead — "it's not even taking me
+   nowhere." A door tap is now a plain, instant navigation, the
+   way a door should work: tap, you're there. No fade is worth a
+   door that feels broken. */
+
+/* Dec 24, 2026 (Destin): two-line brand stack in the top shell —
+   DISMUKES RECRUITING over DD TRADE NETWORK. */
+.dd-wordmark .dd-wm-stack{display:flex;flex-direction:column;line-height:1.08;text-align:left}
+.dd-wordmark .dd-wm-top{font:800 14px/1.08 Arial,sans-serif;color:#fff;letter-spacing:.03em;white-space:nowrap}
+.dd-wordmark .dd-wm-sub{font:800 10.5px/1.08 Arial,sans-serif;color:#39FF14;letter-spacing:.14em;white-space:nowrap}
+/* Owner-only Command Center seat: the site bar grows to 10 across. */
+#ddAppTabs.dd-has-cmd{grid-template-columns:repeat(10,minmax(0,1fr))}
+/* Games (Break Room) door in the top shell. */
+.dd-top-games{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;border:2px solid #39FF14;border-radius:999px;background:#0d0d0d;text-decoration:none;font-size:20px;line-height:1;flex:none}
+
+/* Dec 24, 2026 repair run (Destin's orders): ONE banner (logo + brand + Friends
+   left of the menu) and ONE bottom bar everywhere — a FLOW: WORLD big in the
+   middle, doors sliding on both sides. Command Center is not a bar door. */
+#ddTopShell .dd-top-logo{height:44px;width:auto;flex:none;display:block}
+#ddTopShell .dd-top-friends{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:52px;border:2px solid #39FF14;border-radius:12px;background:#0d0d0d;color:#fff;text-decoration:none;font-size:20px;line-height:1.05;flex:none;margin-left:auto}
+#ddTopShell .dd-top-friends small{font-size:9px;font-weight:800;letter-spacing:.06em}
+/* Dec 24, 2026 ONE BAR (Destin): "I want them all in one bottom thing
+   where you don't have to move over." NO scrolling, NO swipe, NO snap,
+   NO hidden doors — every door on the bar is visible at once at 360px.
+   The WORLD is OUT of the bar (top-left of the header, mountWorldTop);
+   the bar is doors only, spread evenly. DD Chat is NOT a bar door.
+   Icons POP OUT of the bar (lifted, soft shadow under each) per his
+   bar-style order. Bar height 78px; body clearance 96px so nothing
+   ever slides under it. */
+body.dd-has-app-tabs{padding-bottom:96px}
+/* Dec 24, 2026 homepage-shot fix (Destin's stated spec): the bar itself goes
+   light — translucent smoked glass with a blur, so the page shows through
+   instead of a heavy solid block eating the screen. */
+#ddAppTabs,#appTabs{background:rgba(2,8,4,.66);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25)}
+#ddAppTabs{display:flex;align-items:stretch;height:78px;padding:2px 2px 0;gap:0}
+#ddAppTabs a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:70px;font-size:9.5px;font-weight:800;letter-spacing:.01em;text-align:center}
+#ddAppTabs a span{font-size:24px;line-height:1.15;transform:translateY(-3px);filter:drop-shadow(0 4px 4px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(57,255,20,.25))}
+/* the little floating WORLD, top-left of the header, beside the bell */
+.worldTop{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;flex:none;padding:0 2px}
+.worldTopBall{position:relative;width:48px;height:48px;border-radius:50%;font-size:40px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 5px 7px rgba(0,0,0,.65)) drop-shadow(0 0 9px rgba(57,255,20,.35));touch-action:none}
+.worldTopBall .worldBallCv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.worldTopLab{font-size:8.5px;font-weight:900;letter-spacing:.12em;color:#39FF14;line-height:1;margin-top:1px}
+.worldTopFixed{position:fixed;top:8px;left:8px;z-index:12000;background:rgba(2,8,4,.55);border:1px solid rgba(57,255,20,.5);border-radius:14px;padding:3px 5px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#ddTopShell .dd-wordmark .dd-wm-stack{display:flex}
+#ddTopShell .dd-top-left{flex:none;width:auto;min-width:0}
+#ddTopShell .dd-top-menu{flex:none;width:52px}
+#ddTopShell .dd-wm-top{font-size:13px}
+#ddTopShell .dd-top-left:empty{display:none}
+#ddTopShell .dd-top-menu{min-width:52px;width:52px}
+#ddTopShell .dd-top-logo{height:34px}
+#ddTopShell .dd-wm-top{font-size:12.5px}
+#ddTopShell{gap:8px}
+
+/* Dec 24, 2026 ONE CHROME (Destin, live call): "I want the top bar
+   banner to look the same — like when you're in the doors — to each
+   selection on the bottom bar when you click." The network's own
+   #ddTopBar (the Doors banner) is the reference: 84px tall, bell
+   top-left, world ball beside it, crest, the two-line wordmark
+   (DISMUKES in white with RECRUITING in green over DD TRADE NETWORK
+   in gold), Friends, menu. This block brings the shared #ddTopShell
+   to those exact sizes, at desktop widths and at phone widths
+   (where the reference hides the crest and shrinks bell, Friends
+   and menu the same way). */
+#ddTopShell{height:84px;min-height:84px;padding:8px 10px;gap:8px}
+#ddTopShell .dd-wm-top{font-size:13.5px;white-space:normal}
+#ddTopShell .dd-wm-top em{font-style:normal;color:#39FF14}
+#ddTopShell .dd-wm-sub{font-size:9.5px;color:#FFD21F;letter-spacing:.12em}
+#ddTopShell .dd-top-friends{border-radius:999px;min-width:48px;min-height:48px;font-size:19px}
+#ddTopShell .dd-top-menu{border:1px solid #39FF14;min-width:56px;width:auto;min-height:52px;font-size:23px;padding:0 8px}
+@media (max-width:560px){
+  #ddTopShell .dd-top-friends{min-width:41px;min-height:41px;font-size:16px}
+  #ddTopShell .dd-top-friends small{display:none}
+  #ddTopShell .dd-top-menu{min-width:48px;font-size:20px}
+}
+@media (max-width:480px){
+  #ddTopShell{gap:6px}
+  #ddTopShell .dd-top-logo{display:none}
+  #ddTopShell .dd-bell{flex-basis:48px;width:48px}
+}
